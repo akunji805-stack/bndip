@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNDIP — বাংলাদেশ জাতীয় উন্নয়ন ও সিদ্ধান্ত বুদ্ধিমত্তা প্ল্যাটফর্ম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-body: #334155;
+      --muted: #64748b;
+      --emerald-950: #031912;
+      --emerald-900: #06281e;
+      --emerald-800: #006a4e;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --crimson: #f42a41;
+      --rose-700: #be123c;
+      --rose-50: #fff1f2;
+      --amber-800: #92400e;
+      --amber-50: #fffbeb;
+      --sky-800: #075985;
+      --sky-50: #f0f9ff;
+      --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", "SolaimanLipi", "Kalpurush", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.58;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-feature-settings: "tnum" 1;
+    }
+    button, select, input { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Sovereign Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #041e16 0%, #06281e 100%);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(2, 24, 17, 0.22);
+    }
+    .gov-banner {
+      background: #02140e;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 4px 16px;
+      font-size: 11px;
+      color: #a7f3d0;
+    }
+    .gov-banner-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+      margin-right: 5px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .header-top {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      background: linear-gradient(135deg, #006a4e 0%, #033d2c 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-pill {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      background: rgba(251, 191, 36, 0.16); color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 1px 7px; border-radius: 4px;
+    }
+    .brand-sub { font-size: 12px; color: #d1fae5; opacity: 0.92; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .portal-switch {
+      display: inline-flex; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px; padding: 3px;
+    }
+    .portal-btn {
+      border: 0; background: transparent; color: #d1fae5;
+      font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .portal-btn:hover { color: #fff; }
+    .portal-btn.active { background: var(--emerald-500); color: #022c22; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+    .top-btn {
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.09);
+      color: #fff; font-size: 11.5px; font-weight: 600; padding: 6px 11px;
+      border-radius: 8px; cursor: pointer; transition: background 0.15s ease;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.18); }
+    .top-btn.cue-active { background: #fbbf24; color: #0f172a; border-color: #fde68a; font-weight: 700; }
+
+    nav {
+      background: var(--emerald-950);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      max-width: 1440px; margin: 0 auto; padding: 7px 16px;
+      display: flex; gap: 6px; overflow-x: auto;
+    }
+    .nav-tab {
+      border: 0; background: transparent; color: #a7f3d0;
+      font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-tab.active { background: var(--emerald-500); color: #022c22; font-weight: 700; box-shadow: 0 2px 6px rgba(16,185,129,0.3); }
+    .badge-count {
+      font-family: var(--font-mono); font-size: 10px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.18); color: #fff;
+    }
+    .nav-tab.active .badge-count { background: #022c22; color: #fff; }
+
+    /* Live Commodity Ticker */
+    .ticker-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 11.5px;
+    }
+    .ticker-inner {
+      max-width: 1440px; margin: 0 auto;
+      display: flex; align-items: center; gap: 16px; overflow-x: auto; white-space: nowrap;
+    }
+    .tick-item { display: inline-flex; align-items: center; gap: 6px; color: var(--text-body); }
+    .tick-up { color: var(--rose-700); font-weight: 700; }
+    .tick-ok { color: var(--emerald-700); font-weight: 700; }
+
+    .video-cue {
+      background: var(--amber-50); border-bottom: 1px solid #fcd34d;
+      padding: 10px 16px; font-size: 12.5px; color: #451a03;
+    }
+    .video-cue-inner {
+      max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    main { max-width: 1440px; width: 100%; margin: 0 auto; padding: 18px 16px 28px; flex: 1; }
+    footer {
+      background: #fff; border-top: 1px solid var(--border); padding: 12px 16px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 8px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .grid { display: grid; gap: 14px; }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+
+    @media (max-width: 1080px) {
+      .grid-5, .grid-4, .grid-3, .grid-12 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-3, .col-4, .col-5, .col-7, .col-8 { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      .grid-5, .grid-4, .grid-3, .grid-2, .grid-12 { grid-template-columns: 1fr; }
+      .col-3, .col-4, .col-5, .col-7, .col-8 { grid-column: span 1; }
+    }
+
+    .layer-strip {
+      background: linear-gradient(110deg, #042018 0%, #07392b 52%, #0c263f 100%);
+      color: #fff; border-radius: 14px; padding: 15px 16px; margin-bottom: 16px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 6px 20px rgba(4, 32, 24, 0.14);
+    }
+    .layer-btn {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 10px 11px; color: #fff; text-align: left; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .layer-btn:hover { background: rgba(255,255,255,0.15); border-color: #6ee7b7; transform: translateY(-1px); }
+
+    .btn {
+      border: 0; border-radius: 8px; padding: 8px 14px; font-size: 12.5px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--emerald-800); color: #fff; }
+    .btn-primary:hover { background: #05523d; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: var(--emerald-800); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-approve { background: var(--emerald-500); color: #022c22; width: 100%; justify-content: center; padding: 11px; font-size: 13px; }
+    .btn-approve:hover { background: #34d399; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.4;
+    }
+    .pill-green { background: var(--emerald-100); color: #065f46; }
+    .pill-red { background: #ffe4e6; color: #9f1239; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-sky { background: #e0f2fe; color: #075985; }
+    .pill-dark { background: #0f172a; color: #fff; }
+
+    .progress-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .alert-box { border-radius: 10px; padding: 11px 13px; font-size: 12.5px; }
+    .alert-amber { background: var(--amber-50); border: 1px solid #fde68a; color: #78350f; }
+    .alert-rose { background: var(--rose-50); border: 1px solid #fecdd3; color: #881337; }
+    .alert-green { background: var(--emerald-50); border: 1px solid #a7f3d0; color: #064e3b; }
+
+    .select, .input {
+      border: 1px solid var(--border-strong); background: var(--surface);
+      border-radius: 8px; padding: 8px 11px; font-size: 12.5px; color: var(--text);
+    }
+    .range { width: 100%; accent-color: var(--emerald-800); cursor: pointer; }
+    .clickable { cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
+    .clickable:hover { border-color: var(--emerald-600); }
+    .section-title { font-size: 15.5px; font-weight: 800; margin: 0 0 3px; color: var(--text); letter-spacing: -0.01em; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .hidden { display: none !important; }
+
+    table.memo-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.memo-table th, table.memo-table td {
+      border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+    }
+    table.memo-table th { background: var(--surface-soft); font-weight: 700; color: var(--text); }
+
+    @media print {
+      header, .ticker-bar, .video-cue, footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="gov-banner">
+      <div class="gov-banner-inner">
+        <span>
+          <span class="live-dot"></span>
+          <strong id="bannerLeft"></strong>
+        </span>
+        <span class="mono" id="bannerRight"></span>
+      </div>
+    </div>
+
+    <div class="header-top">
+      <div class="brand">
+        <div class="crest">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#006A4E" />
+            <circle cx="14" cy="16" r="7.2" fill="#F42A41" />
+            <path d="M20.5 9 L26.5 16 L20.5 23" fill="none" stroke="#A7F3D0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>BNDIP</span>
+            <span class="demo-pill">PROTOTYPE · SIMULATED DATA</span>
+          </div>
+          <div class="brand-sub" id="brandSub"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="portal-switch" id="portalSwitch"></div>
+        <button class="top-btn" id="langToggle"></button>
+        <button class="top-btn" id="cueToggle"></button>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-inner" id="navTabs"></div>
+    </nav>
+  </header>
+
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="tickerBar"></div>
+  </div>
+
+  <div class="video-cue hidden" id="videoCueBar">
+    <div class="video-cue-inner">
+      <div id="videoCueText"></div>
+      <button class="btn btn-soft" id="hideCueBtn"></button>
+    </div>
+  </div>
+
+  <main id="appRoot"></main>
+
+  <footer>
+    <div class="footer-inner">
+      <span id="footerLeft"></span>
+      <span id="footerRight"></span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "bndip_presentation_v2";
+
+    const SECTORS = [
+      {
+        id: "economy",
+        name: { bn: "অর্থনীতি ও জাতীয় বাজেট", en: "Economy & National Budget" },
+        shortName: { bn: "অর্থনীতি ও বাজেট", en: "Economy & Budget" },
+        ministry: { bn: "অর্থ মন্ত্রণালয় ও বাংলাদেশ ব্যাংক", en: "Ministry of Finance & Bangladesh Bank" },
+        score: 64, trend: "down", delta: "-2.1 pts (QoQ)",
+        headlineLabel: { bn: "ADP বাজেট বাস্তবায়ন", en: "ADP Budget Execution" },
+        headlineValue: "58.4%", target: "72.0%", confidence: 91, source: "iBAS++ / BBS",
+        conflict: { bn: "iBAS++ প্রকৃত ব্যয় ও মন্ত্রণালয়ের মাসিক প্রতিবেদনে ৩.২% সময়গত গরমিল চিহ্নিত", en: "3.2% timing variance flagged between iBAS++ disbursement and ministry filings" },
+        spark: [71, 69, 68, 67, 66, 64],
+        indicators: [
+          { label: { bn: "সার্বিক মূল্যস্ফীতি (পয়েন্ট-টু-পয়েন্ট)", en: "Headline Inflation (YoY)" }, value: "9.4%", status: "critical", src: "BBS-CPI-2026", date: "2026-12-15" },
+          { label: { bn: "রাজস্ব আদায় অগ্রগতি (NBR)", en: "Revenue Collection vs Target" }, value: "81.2%", status: "warn", src: "NBR-REV-2026", date: "2026-12-18" },
+          { label: { bn: "সামাজিক সুরক্ষা G2P বাজেট ছাড়", en: "Social Safety Net G2P Release" }, value: "88.5%", status: "good", src: "iBAS-SSN-2026", date: "2026-12-20" }
+        ]
+      },
+      {
+        id: "food_agri",
+        name: { bn: "কৃষি ও খাদ্য নিরাপত্তা", en: "Agriculture & Food Security" },
+        shortName: { bn: "কৃষি ও খাদ্য", en: "Agriculture & Food" },
+        ministry: { bn: "খাদ্য, কৃষি ও বাণিজ্য মন্ত্রণালয়", en: "Food, Agriculture & Commerce" },
+        score: 59, trend: "down", delta: "-4.3 pts (30d)",
+        headlineLabel: { bn: "খাদ্য মূল্যস্ফীতি চাপ", en: "Food Inflation Pressure" },
+        headlineValue: "11.2%", target: "< 7.5%", confidence: 87, source: "DAM / DG-FOOD",
+        conflict: { bn: "পাইকারি ও খুচরা বাজারদরে ১৪–২২% মধ্যস্বত্বভোগী মার্জিন ব্যবধান শনাক্ত", en: "14–22% wholesale-to-retail markup variance detected across 14 districts" },
+        spark: [69, 67, 65, 63, 61, 59],
+        indicators: [
+          { label: { bn: "সরকারি খাদ্য মজুত (চাল ও গম)", en: "Public Food Grain Buffer" }, value: "14.8L MT", status: "good", src: "DGFOOD-2026", date: "2026-12-21" },
+          { label: { bn: "নিত্যপণ্য খুচরা বাস্কেট বৃদ্ধি", en: "Essential Basket Price Delta" }, value: "+14.6%", status: "critical", src: "DAM-MKT-2026", date: "2026-12-22" },
+          { label: { bn: "বোরো মৌসুমে সার ও ডিজেল প্রাপ্যতা", en: "Boro Fertilizer & Diesel Supply" }, value: "92.0%", status: "good", src: "DAE-2026", date: "2026-12-19" }
+        ]
+      },
+      {
+        id: "health",
+        name: { bn: "স্বাস্থ্য ও জনস্বাস্থ্য সেবা", en: "Health & Public Healthcare" },
+        shortName: { bn: "স্বাস্থ্য", en: "Health" },
+        ministry: { bn: "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়", en: "Ministry of Health & Family Welfare" },
+        score: 68, trend: "stable", delta: "+0.6 pts (QoQ)",
+        headlineLabel: { bn: "উপজেলায় অপরিহার্য ওষুধ", en: "Upazila Essential Medicine" },
+        headlineValue: "74.5%", target: "92.0%", confidence: 84, source: "DGHS / EDCL",
+        spark: [65, 66, 66, 67, 68, 68],
+        indicators: [
+          { label: { bn: "সক্রিয় কমিউনিটি ক্লিনিক", en: "Active Community Clinics" }, value: "89.4%", status: "good", src: "DGHS-CC-2026", date: "2026-12-17" },
+          { label: { bn: "উপজেলায় চিকিৎসক উপস্থিতি", en: "Rural Physician Attendance" }, value: "63.8%", status: "warn", src: "DGHS-HR-2026", date: "2026-12-14" },
+          { label: { bn: "ব্যক্তিগত চিকিৎসা ব্যয় (Out-of-Pocket)", en: "Out-of-Pocket Health Burden" }, value: "67.0%", status: "critical", src: "BNHA-2026", date: "2026-11-30" }
+        ]
+      },
+      {
+        id: "education",
+        name: { bn: "শিক্ষা ও মানবসম্পদ দক্ষতা", en: "Education & Youth Skills" },
+        shortName: { bn: "শিক্ষা", en: "Education" },
+        ministry: { bn: "শিক্ষা ও প্রাথমিক গণশিক্ষা মন্ত্রণালয়", en: "Ministry of Education" },
+        score: 71, trend: "up", delta: "+1.4 pts (QoQ)",
+        headlineLabel: { bn: "মাধ্যমিক ঝরে পড়ার হার", en: "Secondary Dropout Rate" },
+        headlineValue: "18.7%", target: "< 12.0%", confidence: 89, source: "BANBEIS / DPE",
+        spark: [67, 68, 69, 69, 70, 71],
+        indicators: [
+          { label: { bn: "নিম্ন-আয় অঞ্চলে প্রাথমিক উপস্থিতি", en: "Low-Income Primary Attendance" }, value: "83.2%", status: "warn", src: "DPE-2026", date: "2026-12-16" },
+          { label: { bn: "কারিগরি ও আইসিটি দক্ষতা নিবন্ধন", en: "TVET & ICT Skills Enrollment" }, value: "+12.4%", status: "good", src: "NSDA-2026", date: "2026-12-18" },
+          { label: { bn: "শিক্ষক-শিক্ষার্থী অনুপাত", en: "Student-Teacher Ratio" }, value: "38:1", status: "warn", src: "BANBEIS-2026", date: "2026-12-10" }
+        ]
+      },
+      {
+        id: "admin",
+        name: { bn: "জনপ্রশাসন ও বাস্তবায়ন জবাবদিহি", en: "Public Admin & Delivery" },
+        shortName: { bn: "জনপ্রশাসন", en: "Public Admin" },
+        ministry: { bn: "মন্ত্রিপরিষদ বিভাগ ও IMED", en: "Cabinet Division & IMED" },
+        score: 66, trend: "up", delta: "+2.8 pts (30d)",
+        headlineLabel: { bn: "সময়মতো মাইলস্টোন সম্পন্ন", en: "On-Time Milestone Delivery" },
+        headlineValue: "62.5%", target: "85.0%", confidence: 93, source: "IMED / e-Nothi",
+        spark: [58, 60, 61, 63, 64, 66],
+        indicators: [
+          { label: { bn: "আন্তঃমন্ত্রণালয় ই-নথি নিষ্পত্তি", en: "Inter-Ministry e-Nothi Turnaround" }, value: "11.4 Days", status: "warn", src: "E-NOTHI-2026", date: "2026-12-22" },
+          { label: { bn: "ডিজিটাল নাগরিক সেবা ব্যবহার", en: "Digital Citizen Service Uptake" }, value: "78.0%", status: "good", src: "A2I-2026", date: "2026-12-21" },
+          { label: { bn: "অডিট আপত্তি নিষ্পত্তি হার", en: "OCAG Audit Resolution Rate" }, value: "54.0%", status: "critical", src: "OCAG-2026", date: "2026-12-12" }
+        ]
+      }
+    ];
+
+    const DIVISIONS = [
+      { id: "rangpur", name: { bn: "রংপুর", en: "Rangpur" }, districts: { bn: "দিনাজপুর, কুড়িগ্রাম, গাইবান্ধা", en: "Dinajpur, Kurigram, Gaibandha" }, risk: 76, food: "11.8%", health: 64, school: 77, projects: 14, alert: { bn: "পরিবহন খরচ ও হিমাগার সংকটে কৃষি সরবরাহ চাপ", en: "Agri supply pressure from freight & cold storage gap" }, cx: 108, cy: 74, path: "M64,34 L142,22 L168,78 L142,118 L78,114 L52,74 Z" },
+      { id: "rajshahi", name: { bn: "রাজশাহী", en: "Rajshahi" }, districts: { bn: "বগুড়া, রাজশাহী, নওগাঁ", en: "Bogura, Rajshahi, Naogaon" }, risk: 68, food: "10.6%", health: 71, school: 82, projects: 18, alert: { bn: "পাইকারি চাল ও সবজি পরিবহনে মধ্যস্বত্ব মার্জিন বৃদ্ধি", en: "Wholesale-retail margin widening in rice & produce" }, cx: 92, cy: 164, path: "M44,122 L138,122 L144,196 L82,212 L38,172 Z" },
+      { id: "mymensingh", name: { bn: "ময়মনসিংহ", en: "Mymensingh" }, districts: { bn: "ময়মনসিংহ, নেত্রকোণা, জামালপুর", en: "Mymensingh, Netrokona, Jamalpur" }, risk: 72, food: "11.1%", health: 61, school: 78, projects: 11, alert: { bn: "উপজেলা স্বাস্থ্য কমপ্লেক্সে মৌলিক ওষুধ ঘাটতি", en: "Essential medicine shortfall in upazila clinics" }, cx: 186, cy: 118, path: "M146,84 L228,88 L224,148 L152,146 Z" },
+      { id: "sylhet", name: { bn: "সিলেট", en: "Sylhet" }, districts: { bn: "সুনামগঞ্জ (হাওর), সিলেট, হবিগঞ্জ", en: "Sunamganj (Haor), Sylhet, Habiganj" }, risk: 74, food: "11.4%", health: 63, school: 75, projects: 13, alert: { bn: "হাওরে সরবরাহ খরচ ও মাধ্যমিক স্কুলে ঝরে পড়ার ঝুঁকি", en: "Haor logistics cost & school attendance vulnerability" }, cx: 282, cy: 132, path: "M234,88 L328,92 L316,174 L242,166 L230,132 Z" },
+      { id: "dhaka", name: { bn: "ঢাকা", en: "Dhaka" }, districts: { bn: "ঢাকা, গাজীপুর, নারায়ণগঞ্জ, কিশোরগঞ্জ", en: "Dhaka, Gazipur, Narayanganj, Kishoreganj" }, risk: 79, food: "11.9%", health: 78, school: 85, projects: 32, alert: { bn: "নিম্ন-আয়ের শহুরে পরিবারে খাদ্যব্যয় চাপ সর্বাধিক; OMS চাহিদা +৩৮%", en: "Highest urban food cost stress; OMS demand +38%" }, cx: 182, cy: 204, path: "M146,152 L226,154 L234,244 L162,254 L138,202 Z" },
+      { id: "khulna", name: { bn: "খুলনা", en: "Khulna" }, districts: { bn: "খুলনা, সাতক্ষীরা, যশোর", en: "Khulna, Satkhira, Jashore" }, risk: 65, food: "10.2%", health: 69, school: 83, projects: 16, alert: { bn: "উপকূলীয় লবণাক্ততায় বিশুদ্ধ পানি ও কৃষি উৎপাদন ব্যয় বৃদ্ধি", en: "Salinity driving higher water & farming costs" }, cx: 102, cy: 274, path: "M54,218 L142,216 L152,326 L88,348 L50,292 Z" },
+      { id: "barishal", name: { bn: "বরিশাল", en: "Barishal" }, districts: { bn: "বরিশাল, ভোলা, পটুয়াখালী", en: "Barishal, Bhola, Patuakhali" }, risk: 70, food: "10.9%", health: 62, school: 80, projects: 12, alert: { bn: "নদীপথ পরিবহন বিলম্ব ও প্রান্তিক ক্লিনিকে চিকিৎসক শূন্যতা", en: "River freight delays & rural physician vacancies" }, cx: 184, cy: 304, path: "M156,260 L224,256 L216,342 L158,334 Z" },
+      { id: "chattogram", name: { bn: "চট্টগ্রাম", en: "Chattogram" }, districts: { bn: "চট্টগ্রাম বন্দর, কক্সবাজার, কুমিল্লা", en: "Chattogram Port, Cox's Bazar, Cumilla" }, risk: 73, food: "11.3%", health: 72, school: 81, projects: 24, alert: { bn: "বন্দর খালাস ও মহাসড়ক জটে আমদানি সরবরাহ ধীর", en: "Port clearance & highway bottlenecks slowing imports" }, cx: 282, cy: 278, path: "M232,172 L306,184 L326,386 L282,394 L256,304 L230,248 Z" }
+    ];
+
+    const ISSUES = [
+      {
+        id: "food-price-pressure",
+        category: "urgent",
+        urgency: 92, severity: 86, confidence: 89,
+        title: { bn: "জাতীয় খাদ্যমূল্য চাপ ও সরবরাহ-শৃঙ্খল অসামঞ্জস্য", en: "National Food Price Pressure & Supply-Chain Friction" },
+        affected: { bn: "প্রায় ৪.২ কোটি নিম্ন ও মধ্য-আয়ের নাগরিক", en: "~42M low and lower-middle income citizens" },
+        rate: { bn: "+১.৪% (৩০ দিনে)", en: "+1.4% (30d)" },
+        summary: { bn: "সরকারি মজুত ১৪.৮ লক্ষ টন থাকা সত্ত্বেও ডিজেল-পরিবহন খরচ, আমদানি শুল্ক ও মধ্যস্বত্ব মার্জিনের কারণে ১৪ জেলায় খাদ্যদাম ১১%+ রয়েছে।", en: "Despite 14.8L MT public reserves, freight cost, import tariffs & retail spreads keep food inflation above 11% across 14 districts." }
+      },
+      {
+        id: "rural-health-medicine",
+        category: "urgent",
+        urgency: 81, severity: 74, confidence: 84,
+        title: { bn: "উপজেলা ও কমিউনিটি ক্লিনিকে অপরিহার্য ওষুধ ঘাটতি", en: "Upazila Essential Medicine & Staffing Gap" },
+        affected: { bn: "প্রায় ২.১ কোটি প্রান্তিক রোগী", en: "~21M rural primary patients" },
+        rate: { bn: "-৩.৮% মজুত (২১ জেলা)", en: "-3.8% stock (21 districts)" },
+        summary: { bn: "ক্রয়চক্রে বিলম্ব ও ডিজিটাল ইনভেন্টরি সিঙ্ক না থাকায় ২৫% উপজেলা হাসপাতালে ওষুধ ঘাটতি ও ব্যক্তিগত চিকিৎসা ব্যয় বাড়ছে।", en: "Procurement delays & unsynced digital inventory leave 25% of upazila clinics short of essential medicines." }
+      },
+      {
+        id: "secondary-dropout-skills",
+        category: "long_term",
+        urgency: 64, severity: 69, confidence: 88,
+        title: { bn: "তাপপ্রবাহ ও অর্থনৈতিক চাপে মাধ্যমিক ঝরে পড়া রোধ", en: "Secondary Dropout & Youth Skills Mismatch" },
+        affected: { bn: "১৮.৭% মাধ্যমিক শিক্ষার্থী", en: "18.7% secondary students" },
+        rate: { bn: "+০.৯% (হাওর ও চর)", en: "+0.9% (Haor & Char)" },
+        summary: { bn: "পরিবারের খাদ্য-চিকিৎসা ব্যয় বৃদ্ধির পরোক্ষ প্রভাবে নিম্ন-আয়ের পরিবারে বিদ্যালয় ত্যাগের প্রবণতা বাড়ছে।", en: "Household cost stress indirectly pushes adolescents out of secondary schooling." }
+      }
+    ];
+
+    const COMMITMENTS = [
+      { id: "COM-01", sector: "food_agri", title: { bn: "নিত্যপ্রয়োজনীয় খাদ্য মূল্যস্ফীতি ৭.৫%-এর নিচে নামানো", en: "Bring Essential Food Inflation Below 7.5%" }, ministry: { bn: "খাদ্য, বাণিজ্য ও কৃষি মন্ত্রণালয়", en: "Food, Commerce & Agri" }, alloc: 4850, used: 3120, progress: 54, status: "needs_coordination", evidence: "verified", src: "NP-MANIFESTO-2026 §4.2", updated: "2026-12-22", note: { bn: "মজুত পূর্ণ হলেও পরিবহন ও বাজার তদারকি সমন্বয়ে ঘাটতি", en: "Buffer stock met; freight & market monitoring coordination lagging" }, pub: true },
+      { id: "COM-02", sector: "food_agri", title: { bn: "জেলা-উপজেলায় ৫০০টি সক্রিয় OMS ও স্মার্ট কার্ড টিসিবি হাব", en: "500 Active District-Upazila OMS & Smart Card TCB Hubs" }, ministry: { bn: "বাণিজ্য ও খাদ্য মন্ত্রণালয়", en: "Commerce & Food" }, alloc: 2100, used: 1640, progress: 76, status: "on_track", evidence: "verified", src: "TCB-OPS-2026", updated: "2026-12-21", note: { bn: "৩৮২টি হাব ডিজিটাল এনআইডি যাচাইয়ে চালু; ১১৮টি প্রক্রিয়াধীন", en: "382 hubs live with digital NID verification; 118 in rollout" }, pub: true },
+      { id: "COM-03", sector: "health", title: { bn: "সকল উপজেলা হাসপাতালে ৯২% অপরিহার্য ওষুধ প্রাপ্যতা", en: "92% Essential Medicine in Upazila Hospitals" }, ministry: { bn: "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়", en: "Ministry of Health" }, alloc: 3200, used: 1890, progress: 58, status: "delayed", evidence: "partial", src: "DGHS-PROC-2026", updated: "2026-12-19", note: { bn: "EDCL উৎপাদন ও জেলা স্টোর অটোমেশনে ৩ মাসের বিলম্ব", en: "3-month lag in EDCL supply & warehouse digitization" }, pub: true },
+      { id: "COM-04", sector: "economy", title: { bn: "বার্ষিক উন্নয়ন কর্মসূচি (ADP) বাস্তবায়ন ন্যূনতম ৮৫% নিশ্চিতকরণ", en: "Ensure 85% Annual Development Program (ADP) Execution" }, ministry: { bn: "অর্থ ও পরিকল্পনা মন্ত্রণালয়", en: "Finance & Planning" }, alloc: 265000, used: 154760, progress: 58, status: "needs_coordination", evidence: "verified", src: "iBAS-ADP-2026", updated: "2026-12-20", note: { bn: "Q2 শেষে ৫৮.৪% ব্যয়; ধীরগতির ১২টি মেগা প্রকল্প চিহ্নিত", en: "58.4% spent at Q2; 12 slow mega projects flagged" }, pub: true },
+      { id: "COM-05", sector: "education", title: { bn: "মাধ্যমিক ঝরে পড়া ১২%-এর নিচে আনা ও G2P উপবৃত্তি", en: "Cut Secondary Dropout Below 12% via Targeted Stipends" }, ministry: { bn: "শিক্ষা মন্ত্রণালয়", en: "Ministry of Education" }, alloc: 1850, used: 1410, progress: 74, status: "on_track", evidence: "verified", src: "BANBEIS-2026", updated: "2026-12-18", note: { bn: "শহরে লক্ষ্যমাত্রা পূরণ; হাওর ও চরাঞ্চলে অতিরিক্ত সহায়তা দরকার", en: "Urban targets met; Haor and Char belts need top-up" }, pub: true },
+      { id: "COM-06", sector: "admin", title: { bn: "আন্তঃমন্ত্রণালয় ই-নথি নিষ্পত্তি ৫ কর্মদিবসে সীমাবদ্ধ করা", en: "Cap Inter-Ministry e-Nothi Turnaround Within 5 Days" }, ministry: { bn: "মন্ত্রিপরিষদ বিভাগ", en: "Cabinet Division" }, alloc: 420, used: 295, progress: 64, status: "needs_coordination", evidence: "pending_audit", src: "CAB-ENOTHI-2026", updated: "2026-12-22", note: { bn: "গড় সময় ১৪ দিন থেকে ১১.৪ দিনে নেমেছে (অভ্যন্তরীণ অডিট চলমান)", en: "Average turnaround dropped 14 → 11.4 days (internal audit)" }, pub: false }
+    ];
+
+    const CAUSAL_NODES = [
+      { id: "fuel", role: "driver", label: { bn: "ডিজেল ও সড়ক পরিবহন ব্যয়", en: "Diesel & Road Freight Cost" }, sector: { bn: "অর্থনীতি ও সড়ক পরিবহন", en: "Economy & Transport" }, impact: "+19% Freight", weight: "38%", detail: { bn: "উত্তরবঙ্গ থেকে ঢাকায় কৃষিপণ্য পরিবহনে ট্রাক ভাড়া ও সড়ক বাধার কারণে প্রতি কেজিতে ৪–৬ টাকা যুক্ত হচ্ছে।", en: "North-to-Dhaka freight & corridor delays add BDT 4–6/kg before urban retail." } },
+      { id: "port", role: "driver", label: { bn: "বন্দর খালাস ও শুল্ক বিলম্ব", en: "Port Dwell & Import Tariff" }, sector: { bn: "বাণিজ্য ও নৌপরিবহন", en: "Commerce & Shipping" }, impact: "+4.8 Days", weight: "21%", detail: { bn: "ভোজ্যতেল ও ডাল খালাসে গড় ৪.৮ দিন বেশি সময় লাগায় পাইকারি বাজারে কৃত্রিম টান তৈরি হয়।", en: "4.8-day port dwell lag on edible oil & lentils tightens wholesale liquidity." } },
+      { id: "spread", role: "driver", label: { bn: "পাইকারি–খুচরা মার্জিন ব্যবধান", en: "Wholesale–Retail Markup" }, sector: { bn: "কৃষি ও বাজার (DAM)", en: "Agri & Market (DAM)" }, impact: "+18.4% Spread", weight: "41%", detail: { bn: "সরকারি মজুত ১৪.৮ লক্ষ টন থাকার পরও মধ্যস্বত্বভোগী স্তরে মূল্য সংযোজন স্বাভাবিকের চেয়ে ৮% বেশি।", en: "Despite 14.8L MT buffer grain stock, intermediary margin exceeds baseline by 8%." } },
+      { id: "food_hub", role: "hub", label: { bn: "জাতীয় খাদ্যমূল্য চাপ (১১.২%)", en: "National Food Price Pressure (11.2%)" }, sector: { bn: "আন্তঃসেক্টর সংকট কেন্দ্র", en: "Cross-Sector Crisis Hub" }, impact: "Urgency 92/100", weight: "100%", detail: { bn: "এটি একক মন্ত্রণালয়ের সমস্যা নয়—খাদ্য, অর্থ, বাণিজ্য ও পরিবহনের সমন্বিত সিদ্ধান্ত ছাড়া স্থায়ী সমাধান অসম্ভব।", en: "Not a single-ministry issue—requires joint Food, Finance, Commerce & Transport action." } },
+      { id: "nutrition", role: "spillover", label: { bn: "পারিবারিক পুষ্টি ও স্বাস্থ্য ব্যয়", en: "Household Nutrition & Health Stress" }, sector: { bn: "স্বাস্থ্য সেক্টর", en: "Health Sector" }, impact: "67% OOP", weight: "Direct", detail: { bn: "খাদ্যব্যয় বেড়ে যাওয়ায় নিম্ন-আয়ের পরিবার প্রোটিন কমায় ও চিকিৎসা ব্যয়ের চাপে পড়ে।", en: "Higher food cost forces low-income households to cut nutrition and defer care." } },
+      { id: "dropout", role: "spillover", label: { bn: "কিশোর শ্রম ও স্কুল ঝরে পড়া", en: "Youth Labor & School Dropout" }, sector: { bn: "শিক্ষা সেক্টর", en: "Education Sector" }, impact: "18.7% Dropout", weight: "Indirect", detail: { bn: "মূল্যস্ফীতি ১০%+ জেলাগুলোতে মাধ্যমিক শিক্ষার্থীদের অনুপস্থিতি ৪.৬% বেশি দেখা গেছে।", en: "Districts with >10% food inflation show 4.6% higher secondary absenteeism." } }
+    ];
+
+    const DEFAULT_DECISIONS = [
+      {
+        id: "DEC-2026-104", issueId: "food-price-pressure",
+        title: { bn: "ঢাকা ও চট্টগ্রামে ১৮০টি অতিরিক্ত মোবাইল OMS ট্রাক ও শুল্ক ছাড় প্যাকেজ", en: "180 Additional Mobile OMS Trucks & Port Duty Relief" },
+        approvedBy: "PMO Economic Coordination Cell", ministry: { bn: "খাদ্য মন্ত্রণালয়", en: "Ministry of Food" },
+        handoff: { bn: "খাদ্য ↔ নৌপরিবহন ↔ অর্থ বিভাগ", en: "Food ↔ Shipping ↔ Finance" },
+        budgetCr: 640, deadline: "2027-01-31", progress: 67, status: "active", pub: true,
+        expected: { bn: "৩০ দিনে খুচরা দাম ৬–৮% স্থিতিশীল হওয়া", en: "Stabilize retail staples by 6–8% in 30 days" },
+        actual: { bn: "১১০টি ট্রাক চালু; ঢাকায় খুচরা চাপে ২.১% হ্রাস পরিলক্ষিত", en: "110 trucks deployed; 2.1% relief observed in Dhaka" },
+        milestones: [
+          { id: "M104-1", title: { bn: "অর্থ বিভাগ থেকে ৬৪০ কোটি টাকা জরুরি বাজেট ছাড়", en: "BDT 640 Cr Emergency Allocation Released" }, due: "2026-12-14", done: true },
+          { id: "M104-2", title: { bn: "১১০টি মোবাইল OMS পয়েন্ট সক্রিয়করণ", en: "Activate First 110 Mobile OMS Hubs" }, due: "2026-12-20", done: true },
+          { id: "M104-3", title: { bn: "বাকি ৭০টি ট্রাক ও চট্টগ্রাম পোর্ট গ্রিন-লেন চালু", en: "Remaining 70 Trucks & Port Green-Lane" }, due: "2026-12-30", done: false, delayed: true }
+        ]
+      },
+      {
+        id: "DEC-2026-098", issueId: "rural-health-medicine",
+        title: { bn: "১২৫টি উপজেলা হাসপাতালে কেন্দ্রীয় ডিজিটাল ওষুধ রিস্টক ড্রাইভ", en: "Central Digital Medicine Restock Across 125 Upazila Hospitals" },
+        approvedBy: "Inter-Ministerial Health Taskforce", ministry: { bn: "স্বাস্থ্য মন্ত্রণালয়", en: "Ministry of Health" },
+        handoff: { bn: "স্বাস্থ্য ↔ EDCL ↔ স্থানীয় সরকার", en: "Health ↔ EDCL ↔ LGD" },
+        budgetCr: 410, deadline: "2027-01-15", progress: 33, status: "delayed", pub: true,
+        delayReason: { bn: "জেলা মেডিকেল স্টোর ইনভেন্টরি API ও পরিবহন টেন্ডারে ৮ দিন বিলম্ব", en: "8-day delay in district store inventory API & logistics tender" },
+        expected: { bn: "উপজেলায় ওষুধ প্রাপ্যতা ৭৪% → ৯০% উন্নীতকরণ", en: "Lift upazila medicine stock 74% → 90%" },
+        actual: { bn: "৪১ উপজেলায় পৌঁছেছে; ৮৪টিতে বাজেট ছাড় হলেও ডেলিভারি ধীর", en: "41 upazilas restocked; 84 lagging despite budget spend" },
+        milestones: [
+          { id: "M098-1", title: { bn: "ঘাটতিপূর্ণ ১২৫টি উপজেলার তালিকা চূড়ান্ত", en: "Finalize 125 Deficit Upazila Priority List" }, due: "2026-12-06", done: true },
+          { id: "M098-2", title: { bn: "EDCL ব্যাচ-২ সরবরাহ (৮৪ উপজেলা)", en: "EDCL Batch-2 Dispatch (84 Upazilas)" }, due: "2026-12-20", done: false, delayed: true },
+          { id: "M098-3", title: { bn: "স্বাধীন সিভিল সার্জন ও নাগরিক এসএমএস যাচাই", en: "Independent Audit & Citizen SMS Verification" }, due: "2027-01-15", done: false }
+        ]
+      }
+    ];
+
+    const DEFAULT_LOGS = [
+      { id: "AUD-901", ts: "2026-12-24 07:10", actor: "PMO-Data-Sync-Engine", zone: "SYSTEM", action: { bn: "DAM, iBAS++ ও DGFOOD থেকে সকালের সূচক সিঙ্ক সম্পন্ন (কনফিডেন্স: ৮৯%)", en: "Synced morning indicators from DAM, iBAS++ & DGFOOD (Confidence: 89%)" } },
+      { id: "AUD-902", ts: "2026-12-24 06:45", actor: "Audit-Cell-Analyst-04", zone: "AUDIT", action: { bn: "DEC-2026-098 ওষুধ প্রকল্পে ৮ দিনের সরবরাহ বিলম্ব পতাকাঙ্কিত", en: "Flagged 8-day supply variance on DEC-2026-098" } }
+    ];
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return {
+        decisions: JSON.parse(JSON.stringify(DEFAULT_DECISIONS)),
+        auditLogs: JSON.parse(JSON.stringify(DEFAULT_LOGS))
+      };
+    }
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ decisions: state.decisions, auditLogs: state.auditLogs }));
+      } catch {}
+    }
+
+    const saved = loadSaved();
+    const state = {
+      screen: "overview",
+      portal: "pmo",
+      lang: "bn",
+      showCue: false,
+      selectedDiv: "dhaka",
+      sectorFilter: "all",
+      statusFilter: "all",
+      selectedCommitment: "COM-01",
+      activeSector: "food_agri",
+      activeNode: "food_hub",
+      briefIssue: "food-price-pressure",
+      briefFocus: "",
+      selectedOptionIdx: 0,
+      approver: "Cabinet Committee / PMO",
+      createdBriefId: null,
+      sim: { oms: 55, fuel: 20, tariff: 25, monitor: 65 },
+      simDispatchedId: null,
+      scanOpen: false,
+      decisions: saved.decisions,
+      auditLogs: saved.auditLogs
+    };
+
+    const t = (bn, en) => (state.lang === "bn" ? bn : en);
+
+    // ---------- BRIEF & SIMULATION ----------
+    function getBrief(issueId, note) {
+      const focusTag = note ? ` [${t("PMO ফোকাস", "PMO Focus")}: ${note}]` : "";
+      if (issueId === "rural-health-medicine") {
+        return {
+          ref: "BNDIP-BRIEF-2026-042",
+          title: { bn: "প্রাথমিক স্বাস্থ্যকেন্দ্রে অপরিহার্য ওষুধ ঘাটতি ও ক্রয়-শৃঙ্খল সংস্কার", en: "Upazila Essential Medicine Deficit & Procurement Reform" },
+          confidence: 84,
+          problem: { bn: `২৫% উপজেলা স্বাস্থ্য কমপ্লেক্সে ওষুধের মজুত ৭৫%-এর নিচে, যা ২.১ কোটি নাগরিকের ব্যক্তিগত চিকিৎসা ব্যয় (৬৭%) বাড়াচ্ছে।${focusTag}`, en: `25% of Upazila Health Complexes are below 75% medicine stock, keeping out-of-pocket burden at 67% for 21M rural citizens.${focusTag}` },
+          evidence: [
+            { label: { bn: "উপজেলা ওষুধ মজুত", en: "Upazila Stock" }, val: "74.5% (Target 92%)", src: "SRC-DGHS-2026", dt: "2026-12-17" },
+            { label: { bn: "ব্যক্তিগত চিকিৎসা ব্যয়", en: "OOP Health Spend" }, val: "67.0%", src: "SRC-BNHA-2026", dt: "2026-11-30" }
+          ],
+          causes: [
+            { cause: { bn: "কেন্দ্রীয় ক্রয় ও ডিসপ্যাচ চক্রের ম্যানুয়াল বিলম্ব", en: "Manual Central Procurement & Dispatch Lag" }, weight: 48, f: { bn: "EDCL থেকে জেলা স্টোরে গড়ে ৩৪ দিন সময় লাগছে", en: "34-day average cycle to district warehouses" }, a: { bn: "ঢাকায় ৮ জেলায় ১৭ দিনে পৌঁছেছে", en: "8 Dhaka districts completed in 17 days" } },
+            { cause: { bn: "মৌসুমি রোগ অনুযায়ী ডাইনামিক বরাদ্দ না থাকা", en: "Static Allocation vs Seasonal Spikes" }, weight: 32, f: { bn: "ডেঙ্গু/শ্বাসকষ্ট প্রবণ এলাকায় সমান বরাদ্দ পাঠানো হচ্ছে", en: "Flat allocation ignores seasonal spikes" }, a: { bn: "কিছু জেলায় স্টোরেজ ঘাটতিতে অপচয় হয়েছে", en: "Excess buffer spoiled where cold storage lacks" } }
+          ],
+          checks: [
+            { k: { bn: "১. আইন ও বিধি (PPR-2008)", en: "Legal (PPR-2008)" }, s: "ok", n: { bn: "EDCL সরাসরি ক্রয়ে অনুমোদিত", en: "Direct EDCL procurement permitted" } },
+            { k: { bn: "২. আর্থিক প্রভাব", en: "Fiscal" }, s: "ok", n: { bn: "৳৪১০ কোটি (থোক বরাদ্দযোগ্য)", en: "BDT 410 Cr (reallocable)" } },
+            { k: { bn: "৩. সক্ষমতা ও স্টক সিঙ্ক", en: "Capacity" }, s: "warn", n: { bn: "৬৪ জেলা স্টোরে QR সিঙ্ক জরুরি", en: "Needs 64-district QR sync" } },
+            { k: { bn: "৪. দরিদ্র সুরক্ষা", en: "Equity" }, s: "ok", n: { bn: "পরিবারের ব্যয় ১২–১৫% কমবে", en: "Cuts rural medical spend 12–15%" } }
+          ],
+          options: [
+            { title: { bn: "EDCL ডিরেক্ট ডিসপ্যাচ + ৬৪ জেলায় QR লাইভ স্টক ট্র্যাকিং (প্রস্তাবিত)", en: "EDCL Fast-Track Dispatch + 64-District QR Live Sync (Recommended)" }, cost: 410, days: 21, relief: { bn: "ওষুধ প্রাপ্যতা ৭৪.৫% → ৯০.৫%", en: "Availability 74.5% → 90.5%" }, risk: "Low", rec: true },
+            { title: { bn: "২০ উপজেলায় স্থানীয় ফার্মেসি ভাউচার পাইলট", en: "Local Pharmacy Voucher Pilot (20 Upazilas)" }, cost: 290, days: 14, relief: { bn: "তাৎক্ষণিক ঘাটতি ৪০% হ্রাস", en: "40% immediate acute relief" }, risk: "Medium", rec: false }
+          ]
+        };
+      }
+      if (issueId === "secondary-dropout-skills") {
+        return {
+          ref: "BNDIP-BRIEF-2026-043",
+          title: { bn: "মাধ্যমিক বিদ্যালয়ে ঝরে পড়া রোধ ও জলবায়ু-সহনশীল উপবৃত্তি", en: "Secondary Dropout Prevention & Climate-Adaptive Stipend" },
+          confidence: 88,
+          problem: { bn: `হাওর, চর ও শহুরে বস্তি এলাকায় পরিবারের আয়চাপে মাধ্যমিক ঝরে পড়ার হার ১৮.৭%-এ রয়েছে (লক্ষ্য <১২%)।${focusTag}`, en: `Secondary dropout stands at 18.7% (target <12%) driven by household income stress in Haor & Char belts.${focusTag}` },
+          evidence: [
+            { label: { bn: "মাধ্যমিক ঝরে পড়া", en: "Secondary Dropout" }, val: "18.7%", src: "SRC-BANBEIS-2026", dt: "2026-12-10" },
+            { label: { bn: "নিম্ন-আয় উপস্থিতি", en: "Low-Income Attendance" }, val: "83.2%", src: "SRC-DPE-2026", dt: "2026-12-16" }
+          ],
+          causes: [
+            { cause: { bn: "খাদ্য মূল্যস্ফীতিতে কিশোর-শ্রমে নির্ভরতা", en: "Food Inflation Pushing Youth Labor" }, weight: 52, f: { bn: "মূল্যস্ফীতি ১০%+ জেলায় অনুপস্থিতি ৪.৬% বেশি", en: "4.6% higher absenteeism in >10% inflation districts" }, a: { bn: "উপবৃত্তি পাওয়া ছাত্রীদের ঝরে পড়া ৩% কম", en: "Female stipend holders show 3% higher retention" } }
+          ],
+          checks: [
+            { k: { bn: "১. নীতি ও আইনগত মিল", en: "Policy & Legal" }, s: "ok", n: { bn: "জাতীয় শিক্ষানীতির সাথে সঙ্গতিপূর্ণ", en: "Aligned with Education Policy" } },
+            { k: { bn: "২. আর্থিক প্রভাব", en: "Fiscal" }, s: "ok", n: { bn: "৳৫২০ কোটি G2P টপ-আপ", en: "BDT 520 Cr G2P top-up" } },
+            { k: { bn: "৩. বাস্তবায়ন সক্ষমতা", en: "Capacity" }, s: "ok", n: { bn: "MFS পেমেন্ট রেল প্রস্তুত", en: "MFS rails operational" } },
+            { k: { bn: "৪. প্রান্তিক সুরক্ষা", en: "Equity" }, s: "ok", n: { bn: "৩.৮ লক্ষ শিক্ষার্থী সুরক্ষিত হবে", en: "Protects 380K at-risk youth" } }
+          ],
+          options: [
+            { title: { bn: "অতি-ঝুঁকিপূর্ণ ৫০ উপজেলায় ইনফ্লেশন-ইন্ডেক্সড উপবৃত্তি (প্রস্তাবিত)", en: "Inflation-Indexed Stipend in 50 High-Risk Upazilas (Recommended)" }, cost: 520, days: 30, relief: { bn: "ঝরে পড়া ১৮.৭% → ১৪.১%", en: "Dropout 18.7% → 14.1%" }, risk: "Low", rec: true },
+            { title: { bn: "অষ্টম–দশম শ্রেণিতে কারিগরি ভাতা", en: "Grade 8–10 Applied TVET Allowance" }, cost: 690, days: 60, relief: { bn: "ধরে রাখা +৫.৫%", en: "+5.5% skill-linked retention" }, risk: "Medium", rec: false }
+          ]
+        };
+      }
+      return {
+        ref: "BNDIP-BRIEF-2026-041",
+        title: { bn: "জাতীয় খাদ্যমূল্য চাপ নিয়ন্ত্রণ ও বহুমাত্রিক সরবরাহ হস্তক্ষেপ", en: "National Food Price Pressure & Cross-Sector Supply Intervention" },
+        confidence: 89,
+        problem: { bn: `সরকারি খাদ্য মজুত ১৪.৮ লক্ষ মেট্রিক টন থাকা সত্ত্বেও ১৪ জেলায় খুচরা খাদ্য মূল্যস্ফীতি ১১.২%—যা ৪.২ কোটি নাগরিকের ক্রয়ক্ষমতা সংকুচিত করছে।${focusTag}`, en: `Despite 14.8L MT public grain reserves, retail food inflation is 11.2% across 14 districts—squeezing 42M citizens.${focusTag}` },
+        evidence: [
+          { label: { bn: "খাদ্য মূল্যস্ফীতি", en: "Food Inflation" }, val: "11.2% (Target <7.5%)", src: "SRC-BBS-CPI-2026", dt: "2026-12-15" },
+          { label: { bn: "সরকারি খাদ্য মজুত", en: "Public Grain Stock" }, val: "14.8 Lakh MT", src: "SRC-DGFOOD-2026", dt: "2026-12-21" },
+          { label: { bn: "পাইকারি–খুচরা ব্যবধান", en: "Retail Spread" }, val: "+18.4% (Norm 10%)", src: "SRC-DAM-MKT-2026", dt: "2026-12-22" }
+        ],
+        causes: [
+          { cause: { bn: "পরিবহন ও জ্বালানি ব্যয় বৃদ্ধি", en: "Freight & Diesel Transit Friction" }, weight: 38, f: { bn: "উত্তরবঙ্গ থেকে ঢাকায় ট্রাক ভাড়া ১৯% বেড়েছে", en: "North-to-Dhaka freight rates rose 19%" }, a: { bn: "রেলওয়ে কার্গো সক্ষমতা মাত্র ৪% ব্যবহৃত", en: "Rail agri-cargo underutilized at 4%" } },
+          { cause: { bn: "পাইকারি-খুচরা মধ্যস্বত্ব মার্জিন", en: "Wholesale–Retail Markup" }, weight: 41, f: { bn: "উৎপাদন পর্যায়ের চেয়ে খুচরা ব্যবধান ১৮.৪% বেশি", en: "Urban retail spread widened to 18.4%" }, a: { bn: "টিসিবি স্মার্ট-কার্ড এলাকায় ব্যবধান ৬% কম", en: "Spread 6% narrower in TCB Smart-Card wards" } }
+        ],
+        checks: [
+          { k: { bn: "১. প্রতিশ্রুতি মিল (COM-01)", en: "Commitment Fit" }, s: "ok", n: { bn: "সরাসরি COM-01 ও COM-02 যুক্ত", en: "Tied to COM-01 & COM-02" } },
+          { k: { bn: "২. আইনগত সক্ষমতা", en: "Legal Basis" }, s: "ok", n: { bn: "অত্যাবশ্যকীয় পণ্য আইনে বৈধ", en: "Valid under Essential Commodities Act" } },
+          { k: { bn: "৩. আর্থিক প্রভাব", en: "Fiscal Impact" }, s: "warn", n: { bn: "৳৯২০ কোটি; অর্থ বিভাগের সম্মতি জরুরি", en: "BDT 920 Cr; needs Finance concurrence" } },
+          { k: { bn: "৪. বাস্তবায়ন সক্ষমতা", en: "Capacity" }, s: "ok", n: { bn: "খাদ্য–বাণিজ্য–পরিবহন যৌথ টাস্কফোর্স", en: "Joint Food–Commerce–Transport cell" } }
+        ],
+        options: [
+          { title: { bn: "সমন্বিত প্যাকেজ (প্রস্তাবিত): ২৫০ মোবাইল OMS + ডিজেল রিবেট + পোর্ট গ্রিন-লেন", en: "Integrated Package (Recommended): +250 OMS + Freight Rebate + Port Green-Lane" }, cost: 920, days: 18, relief: { bn: "৩০–৪৫ দিনে মূল্যস্ফীতি ২.৬–৩.৪% হ্রাস · ৫৮ লক্ষ পরিবার সুরক্ষিত", en: "2.6–3.4% inflation drop in 30–45 days · 5.8M households protected" }, risk: "Low", rec: true },
+          { title: { bn: "আমদানি শুল্ক ৫০% হ্রাস ও বেসরকারি কোটা", en: "50% Essential Import Tariff Cut" }, cost: 1180, days: 35, relief: { bn: "১.৮–২.৩% মূল্য হ্রাস (রাজস্ব চাপ বেশি)", en: "1.8–2.3% relief (higher revenue trade-off)" }, risk: "Medium", rec: false },
+          { title: { bn: "কেবল প্রশাসনিক বাজার তদারকি (বাজেট-নিরপেক্ষ)", en: "Market Enforcement Only (Budget-Neutral)" }, cost: 45, days: 10, relief: { bn: "স্বল্পমেয়াদে ০.৫–০.৯% হ্রাস (টেকসই নয়)", en: "0.5–0.9% short-lived dip" }, risk: "High", rec: false }
+        ]
+      };
+    }
+
+    function simulate() {
+      const { oms, fuel, tariff, monitor } = state.sim;
+      const cost = Math.round(oms * 6.4 + fuel * 9.5 + tariff * 7.2 + monitor * 0.6);
+      const synergy = (oms > 25 && monitor > 30) ? 0.55 : 0;
+      const relief = Number(Math.min(4.8, oms * 0.016 + fuel * 0.028 + tariff * 0.014 + monitor * 0.009 + synergy).toFixed(2));
+      const households = Number((12 + oms * 0.44 + fuel * 0.18 + tariff * 0.12).toFixed(1));
+      const days = Math.max(10, Math.round(36 - monitor * 0.12 - oms * 0.08 + tariff * 0.07));
+      const riskAfter = Math.max(28, Math.round(86 - relief * 10.5));
+      const months = [
+        { bn: "জানু", en: "Jan" }, { bn: "ফেব্রু", en: "Feb" }, { bn: "মার্চ", en: "Mar" },
+        { bn: "এপ্রিল", en: "Apr" }, { bn: "মে", en: "May" }, { bn: "জুন", en: "Jun" }
+      ];
+      const series = months.map((m, i) => {
+        const base = Number((11.2 + i * 0.18).toFixed(2));
+        const ramp = Math.min(1, (i + 1) / Math.max(1.5, days / 12));
+        const simv = Number(Math.max(5.8, base - relief * ramp).toFixed(2));
+        return { m, base, simv };
+      });
+      return { cost, relief, households, days, riskAfter, series };
+    }
+
+    // ---------- ACTIONS ----------
+    function approveDecision(titleObj, costCr, expectedObj) {
+      if (state.portal === "citizen") return null;
+      const nextNum = 105 + state.decisions.length;
+      const id = `DEC-2026-${nextNum}`;
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      const newDec = {
+        id, issueId: state.briefIssue,
+        title: titleObj,
+        approvedBy: state.approver || "Prime Minister's Office",
+        ministry: { bn: "খাদ্য ও বাণিজ্য মন্ত্রণালয় (যৌথ)", en: "Food & Commerce (Joint)" },
+        handoff: { bn: "খাদ্য ↔ বাণিজ্য ↔ অর্থ ↔ সড়ক পরিবহন", en: "Food ↔ Commerce ↔ Finance ↔ Transport" },
+        budgetCr: costCr, deadline: "2027-02-15", progress: 33, status: "active", pub: true, isNew: true,
+        expected: expectedObj,
+        actual: { bn: "আদেশ জারি সম্পন্ন; অর্থ ছাড় ও জেলা টাস্কফোর্স সক্রিয়করণ চলমান", en: "Directive issued; fund release & district taskforce activation underway" },
+        milestones: [
+          { id: id + "-M1", title: { bn: "আন্তঃমন্ত্রণালয় যৌথ আদেশ ও বাজেট ছাড়", en: "Joint Directive & Budget Release" }, due: "2026-12-26", done: true },
+          { id: id + "-M2", title: { bn: "১৪ অগ্রাধিকার জেলায় মাঠ কার্যক্রম শুরু", en: "Field Deployment in 14 Priority Districts" }, due: "2027-01-08", done: false },
+          { id: id + "-M3", title: { bn: "স্বাধীন ফলাফল ও বাজারদর যাচাই", en: "Independent Outcome Verification" }, due: "2027-02-15", done: false }
+        ]
+      };
+      state.decisions.unshift(newDec);
+      state.auditLogs.unshift({
+        id: "AUD-" + (910 + state.auditLogs.length), ts: now, actor: newDec.approvedBy, zone: "PMO",
+        action: { bn: `নতুন সিদ্ধান্ত ${id} অনুমোদিত ও Action Tracker-এ প্রেরিত (৳${costCr} কোটি)`, en: `Approved directive ${id} & dispatched to Action Tracker (BDT ${costCr} Cr)` }
+      });
+      saveStore();
+      return id;
+    }
+
+    function toggleMilestone(decId, mId) {
+      if (state.portal === "citizen") return;
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      let updatedProg = 0;
+      state.decisions = state.decisions.map(d => {
+        if (d.id !== decId) return d;
+        const ms = d.milestones.map(m => m.id === mId ? { ...m, done: !m.done, delayed: !m.done ? false : m.delayed } : m);
+        const doneCount = ms.filter(m => m.done).length;
+        updatedProg = Math.round((doneCount / ms.length) * 100);
+        const hasDelayed = ms.some(m => !m.done && m.delayed);
+        return {
+          ...d, milestones: ms, progress: updatedProg,
+          status: updatedProg === 100 ? "completed" : (hasDelayed ? "delayed" : "active"),
+          actual: updatedProg === 100 ? { bn: "সকল মাইলস্টোন সম্পন্ন; স্বাধীন মূল্যায়নে ফলাফল যাচাইকৃত", en: "All milestones complete; target outcomes verified" } : d.actual
+        };
+      });
+      state.auditLogs.unshift({
+        id: "AUD-" + (910 + state.auditLogs.length), ts: now, actor: "PMO-Delivery-Officer", zone: "PMO",
+        action: { bn: `${decId} এর মাইলস্টোন হালনাগাদ (অগ্রগতি: ${updatedProg}%)`, en: `Updated milestone on ${decId} (Progress: ${updatedProg}%)` }
+      });
+      saveStore();
+      render();
+    }
+
+    function resetDemo() {
+      state.decisions = JSON.parse(JSON.stringify(DEFAULT_DECISIONS));
+      state.auditLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
+      state.createdBriefId = null;
+      state.simDispatchedId = null;
+      state.scanOpen = false;
+      saveStore();
+      render();
+    }
+
+    // ---------- RENDER HELPERS ----------
+    function sparkSVG(arr, trend) {
+      const min = Math.min(...arr) - 2, max = Math.max(...arr) + 2, w = 84, h = 26;
+      const pts = arr.map((v, i) => `${(i / (arr.length - 1) * w).toFixed(1)},${(h - ((v - min) / (max - min)) * h).toFixed(1)}`).join(" ");
+      const col = trend === "up" ? "#059669" : (trend === "down" ? "#e11d48" : "#d97706");
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+    }
+    function getVisibleCommitments() { return state.portal === "citizen" ? COMMITMENTS.filter(c => c.pub) : COMMITMENTS; }
+    function getVisibleDecisions() {
+      if (state.portal !== "citizen") return state.decisions;
+      return state.decisions.filter(d => d.pub).map(d => ({ ...d, delayReason: null, approvedBy: "Approved Government Directive (Public Summary)" }));
+    }
+
+    // ---------- SCREENS ----------
+    function renderOverview() {
+      const div = DIVISIONS.find(d => d.id === state.selectedDiv) || DIVISIONS[0];
+      const urgent = ISSUES.filter(i => i.category === "urgent");
+      const longTerm = ISSUES.filter(i => i.category === "long_term");
+      const delayedCount = state.decisions.filter(d => d.status === "delayed").length;
+      const layers = [
+        { num: "L01", title: t("ন্যাশনাল ডেটা ইউনিভার্স", "National Data Universe"), desc: t("৫ সেক্টর · ১১+ সরকারি উৎস", "5 Sectors · 11+ Govt Feeds"), sc: "sectors" },
+        { num: "L02", title: t("ইন্টেলিজেন্স ও ট্রেন্ড", "Intelligence Engine"), desc: t("প্রবণতা, কারণ ও কনফিডেন্স", "Trends, Root Cause & Flags"), sc: "sectors" },
+        { num: "L03", title: t("ডিসিশন ইন্টেলিজেন্স", "Decision Intelligence"), desc: t("১২-দফা যাচাই ও সিমুলেশন", "12-Point Brief & Scenario"), sc: "brief" },
+        { num: "L04", title: t("অ্যাকশন ও সমন্বয়", "Action & Coordination"), desc: `${state.decisions.length} ${t("সক্রিয় নির্দেশনা", "Active Directives")}`, sc: "actions" },
+        { num: "L05", title: t("জনস্বার্থ ও স্বচ্ছতা", "Public Accountability"), desc: t("নাগরিক ফলাফল যাচাই", "Verified Outcome Portal"), sc: "transparency" }
+      ];
+      const divColor = r => r >= 76 ? { fill: "#fecdd3", stroke: "#e11d48", text: "#9f1239" } : r >= 70 ? { fill: "#fed7aa", stroke: "#ea580c", text: "#9a3412" } : { fill: "#bbf7d0", stroke: "#059669", text: "#065f46" };
+
+      return `
+        <div class="layer-strip">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span style="font-size:12.5px;font-weight:700;color:#a7f3d0;">${t("BNDIP ৫-স্তরের জাতীয় সিদ্ধান্ত লুপ (Data → Decision → Action → Outcome)", "BNDIP 5-Layer National Decision Loop (Data → Decision → Action → Outcome)")}</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);color:#ecfdf5;">${t("পাইলট ধাপ-১ · ৫ অগ্রাধিকার সেক্টর", "Phase-1 Pilot · 5 Priority Sectors")}</span>
+          </div>
+          <div class="grid grid-5">
+            ${layers.map(l => `
+              <button class="layer-btn" onclick="goScreen('${l.sc}')">
+                <div class="mono" style="font-size:11px;color:#6ee7b7;font-weight:700;">${l.num} →</div>
+                <div style="font-size:12.5px;font-weight:700;margin-top:3px;">${l.title}</div>
+                <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">${l.desc}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="muted">${t("গড় ডেটা কনফিডেন্স (১১+ উৎস)", "National Data Confidence")}</div>
+            <div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;">
+              <span class="mono" style="font-size:24px;font-weight:800;color:var(--emerald-700);">88.8%</span>
+              <span class="pill pill-green">${t("২টি গরমিল ফ্ল্যাগড", "2 Conflict Flags")}</span>
+            </div>
+            <div class="muted" style="font-size:11px;margin-top:4px;">BBS · iBAS++ · DAM · DGHS · BANBEIS</div>
+          </div>
+          <div class="card" style="background:var(--rose-50);border-color:#fecdd3;">
+            <div style="font-size:12px;font-weight:700;color:var(--rose-700);">${t("জরুরি জাতীয় সংকট", "Urgent National Issues")}</div>
+            <div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;">
+              <span class="mono" style="font-size:24px;font-weight:800;color:var(--rose-700);">${urgent.length}</span>
+              <span style="font-size:12px;color:var(--rose-700);font-weight:600;">${t("খাদ্যমূল্য ও গ্রামীণ ওষুধ", "Food Price & Rural Health")}</span>
+            </div>
+            <button class="btn" style="padding:0;margin-top:6px;background:none;color:var(--rose-700);text-decoration:underline;" onclick="openBrief('food-price-pressure')">${t("AI Decision Brief খুলুন →", "Open AI Brief →")}</button>
+          </div>
+          <div class="card">
+            <div class="muted">${t("সক্রিয় সরকারি নির্দেশনা", "Active Directives (Tracker)")}</div>
+            <div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;">
+              <span class="mono" style="font-size:24px;font-weight:800;">${state.decisions.length}</span>
+              ${delayedCount ? `<span class="pill pill-amber">${delayedCount} ${t("বিলম্বিত", "Delayed")}</span>` : ""}
+            </div>
+            <button class="btn" style="padding:0;margin-top:6px;background:none;color:var(--emerald-700);" onclick="goScreen('actions')">${t("মাইলস্টোন ও বিলম্ব দেখুন →", "Inspect Milestones →")}</button>
+          </div>
+          <div class="card">
+            <div class="muted">${t("সক্রিয় নিরাপত্তা জোন", "Active Security Zone")}</div>
+            <div class="mono" style="font-size:18px;font-weight:800;margin-top:6px;">${state.portal.toUpperCase()} ZONE</div>
+            <div class="muted" style="font-size:11px;margin-top:4px;">${state.portal === "citizen" ? t("অভ্যন্তরীণ নথি সুরক্ষিত ও মাস্কড", "Internal cabinet memos masked") : t("পূর্ণাঙ্গ প্রমাণ ও বাজেট অ্যাক্সেস", "Full provenance & budget access")}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-12" style="margin-bottom:16px;">
+          <div class="card col-7">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h2 class="section-title">${t("জাতীয় অগ্রাধিকার তালিকা (জরুরি বনাম দীর্ঘমেয়াদি)", "National Priority Queue (Urgent vs. Long-Term)")}</h2>
+                <div class="muted">${t("জরুরি সংকট যেন শিক্ষা বা কাঠামোগত উন্নয়নকে আড়াল না করে সেজন্য পৃথক ট্র্যাক", "Dual-track ranking ensures urgent shocks never crowd out long-term goals")}</div>
+              </div>
+              <button class="btn btn-soft" onclick="goScreen('scenario')">${t("Scenario Lab চালান", "Run Scenario Lab")}</button>
+            </div>
+            <div style="font-size:11px;font-weight:800;color:var(--rose-700);margin-bottom:6px;">${t("১. জরুরি পদক্ষেপ প্রয়োজন (Urgent Action)", "1. Urgent Action Required")}</div>
+            ${urgent.map(i => `
+              <div class="alert-box alert-rose" style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:13.5px;color:#0f172a;">⚠ ${i.title[state.lang]}</strong>
+                  <span class="pill pill-red">${t("জরুরিতা", "Urgency")}: ${i.urgency}/100</span>
+                </div>
+                <p style="margin:6px 0;color:#334155;">${i.summary[state.lang]}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #fecdd3;padding-top:7px;">
+                  <span><strong>${t("প্রভাবিত:", "Affected:")}</strong> ${i.affected[state.lang]} · <strong style="color:var(--rose-700);">${i.rate[state.lang]}</strong></span>
+                  <button class="btn btn-dark" onclick="openBrief('${i.id}')">${t("সিদ্ধান্তপত্র দেখুন →", "Generate Decision Brief →")}</button>
+                </div>
+              </div>
+            `).join("")}
+            <div style="font-size:11px;font-weight:800;color:var(--emerald-800);margin:10px 0 6px;">${t("২. দীর্ঘমেয়াদি কাঠামোগত অগ্রাধিকার (Long-Term)", "2. Long-Term Structural Priority")}</div>
+            ${longTerm.map(i => `
+              <div class="alert-box" style="background:var(--surface-soft);border:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:13.5px;">${i.title[state.lang]}</strong>
+                  <span class="pill pill-green">${t("তীব্রতা", "Severity")}: ${i.severity}/100</span>
+                </div>
+                <p style="margin:6px 0;color:#475569;">${i.summary[state.lang]}</p>
+                <button class="btn" style="padding:0;background:none;color:var(--emerald-700);" onclick="openBrief('${i.id}')">${t("সিদ্ধান্তপত্র দেখুন →", "View Brief →")}</button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card col-5">
+            <h2 class="section-title">${t("ভৌগোলিক ঝুঁকি মানচিত্র (৮ বিভাগ ও জেলা হটস্পট)", "Geospatial Division & District Risk Map")}</h2>
+            <div class="muted" style="margin-bottom:10px;">${t("বিভাগের ওপর ক্লিক করে জেলাভিত্তিক চাপ দেখুন", "Click any division to inspect regional & district indicators")}</div>
+            <div class="grid grid-2" style="align-items:center;">
+              <div style="background:linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;">
+                <svg viewBox="20 10 330 415" style="width:100%;max-width:250px;height:auto;">
+                  <!-- Subtle River Network (Padma-Jamuna-Meghna visual cue) -->
+                  <path d="M140,40 Q150,150 155,220 T205,340" fill="none" stroke="#bae6fd" stroke-width="4" opacity="0.7" />
+                  <path d="M55,170 Q110,205 160,245" fill="none" stroke="#bae6fd" stroke-width="3.5" opacity="0.7" />
+                  ${DIVISIONS.map(d => {
+                    const c = divColor(d.risk);
+                    const act = d.id === div.id;
+                    return `<g class="clickable" onclick="selectDiv('${d.id}')">
+                      <path d="${d.path}" fill="${c.fill}" stroke="${act ? "#0f172a" : c.stroke}" stroke-width="${act ? 3.2 : 1.5}" />
+                      <text x="${d.cx}" y="${d.cy - 2}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.text}">${d.name[state.lang]}</text>
+                      <text x="${d.cx}" y="${d.cy + 12}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${d.risk}</text>
+                    </g>`;
+                  }).join("")}
+                  <text x="155" y="408" text-anchor="middle" font-size="9.5" fill="#0369a1" font-weight="600">${t("বঙ্গোপসাগর · Bay of Bengal", "Bay of Bengal")}</text>
+                </svg>
+              </div>
+              <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
+                  <div>
+                    <div class="muted" style="font-size:10px;">${t("নির্বাচিত বিভাগ", "Selected Division")}</div>
+                    <strong style="font-size:16px;">${div.name[state.lang]}</strong>
+                    <div style="font-size:10.5px;color:var(--emerald-800);font-weight:600;">${div.districts[state.lang]}</div>
+                  </div>
+                  <span class="pill pill-dark mono">${t("ঝুঁকি", "Risk")}: ${div.risk}</span>
+                </div>
+                <div class="grid grid-2" style="margin-top:10px;gap:8px;font-size:12px;">
+                  <div class="card" style="padding:8px;"><div class="muted" style="font-size:10px;">${t("খাদ্য মূল্যস্ফীতি", "Food Infl.")}</div><strong class="mono" style="color:var(--rose-700);">${div.food}</strong></div>
+                  <div class="card" style="padding:8px;"><div class="muted" style="font-size:10px;">${t("স্বাস্থ্য প্রস্তুতি", "Health")}</div><strong class="mono" style="color:var(--emerald-700);">${div.health}%</strong></div>
+                  <div class="card" style="padding:8px;"><div class="muted" style="font-size:10px;">${t("স্কুল উপস্থিতি", "Retention")}</div><strong class="mono">${div.school}%</strong></div>
+                  <div class="card" style="padding:8px;"><div class="muted" style="font-size:10px;">${t("সক্রিয় প্রকল্প", "Projects")}</div><strong class="mono">${div.projects}</strong></div>
+                </div>
+                <div class="alert-box alert-amber" style="margin-top:10px;font-size:11px;">
+                  <strong>${t("আঞ্চলিক সতর্কতা:", "Regional Alert:")}</strong> ${div.alert[state.lang]}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:8px;">${t("পাইলট ৫ সেক্টরের তাৎক্ষণিক অবস্থা (Phase-1 Sectors)", "Phase-1 5-Sector Live Pulse")}</h2>
+        <div class="grid grid-5">
+          ${SECTORS.map(s => `
+            <div class="card clickable" onclick="openSector('${s.id}')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:12.5px;">${s.shortName[state.lang]}</strong>
+                <span class="pill ${s.trend === 'up' ? 'pill-green' : s.trend === 'down' ? 'pill-red' : 'pill-amber'} mono">${s.score}/100</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;">
+                <div>
+                  <div class="muted" style="font-size:10.5px;">${s.headlineLabel[state.lang]}</div>
+                  <div class="mono" style="font-size:18px;font-weight:800;">${s.headlineValue}</div>
+                </div>
+                ${sparkSVG(s.spark, s.trend)}
+              </div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #f1f5f9;margin-top:10px;padding-top:6px;font-size:10.5px;color:var(--muted);">
+                <span class="mono">${s.source}</span>
+                <strong style="color:var(--emerald-700);">✓ ${s.confidence}%</strong>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderCommitments() {
+      const list = getVisibleCommitments().filter(c =>
+        (state.sectorFilter === "all" || c.sector === state.sectorFilter) &&
+        (state.statusFilter === "all" || c.status === state.statusFilter)
+      );
+      const sel = list.find(c => c.id === state.selectedCommitment) || list[0];
+
+      return `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">${t("জাতীয় প্রতিশ্রুতি ও ইশতেহার পর্যবেক্ষণ (Commitment Monitor)", "National Commitment & Manifesto Monitor")}</h2>
+            <div class="muted">${t("প্রতিশ্রুতি → মন্ত্রণালয় → বাজেট → যাচাইকৃত ফলাফল পর্যন্ত পূর্ণাঙ্গ সংযোগ", "Traceable chain from Policy Commitment → Ministry → Budget → Verified Outcome")}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select class="select" onchange="state.sectorFilter=this.value;render()">
+              <option value="all" ${state.sectorFilter === "all" ? "selected" : ""}>${t("সব সেক্টর", "All Sectors")}</option>
+              ${SECTORS.map(s => `<option value="${s.id}" ${state.sectorFilter === s.id ? "selected" : ""}>${s.shortName[state.lang]}</option>`).join("")}
+            </select>
+            <select class="select" onchange="state.statusFilter=this.value;render()">
+              <option value="all" ${state.statusFilter === "all" ? "selected" : ""}>${t("সব অবস্থা", "All Statuses")}</option>
+              <option value="on_track" ${state.statusFilter === "on_track" ? "selected" : ""}>${t("সঠিক পথে", "On Track")}</option>
+              <option value="needs_coordination" ${state.statusFilter === "needs_coordination" ? "selected" : ""}>${t("সমন্বয় প্রয়োজন", "Needs Coordination")}</option>
+              <option value="delayed" ${state.statusFilter === "delayed" ? "selected" : ""}>${t("বিলম্বিত", "Delayed")}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-12">
+          <div class="col-8 grid" style="gap:10px;">
+            ${list.map(c => {
+              const util = Math.round((c.used / c.alloc) * 100);
+              const badge = c.status === "on_track" ? `<span class="pill pill-green">${t("সঠিক পথে", "On Track")}</span>` : c.status === "needs_coordination" ? `<span class="pill pill-amber">${t("সমন্বয় প্রয়োজন", "Needs Coordination")}</span>` : `<span class="pill pill-red">${t("বিলম্বিত", "Delayed")}</span>`;
+              const fill = c.status === "on_track" ? "#059669" : c.status === "needs_coordination" ? "#f59e0b" : "#e11d48";
+              return `
+                <div class="card clickable" style="${sel && sel.id === c.id ? "border-color:var(--emerald-700);box-shadow:0 0 0 2px rgba(4,120,87,0.14);" : ""}" onclick="state.selectedCommitment='${c.id}';render()">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div style="font-size:11.5px;color:var(--muted);"><strong class="mono" style="color:var(--emerald-700);">${c.id}</strong> · ${c.ministry[state.lang]}</div>
+                      <div style="font-size:14.5px;font-weight:700;margin-top:2px;">${c.title[state.lang]}</div>
+                    </div>
+                    ${badge}
+                  </div>
+                  <div class="grid grid-2" style="margin-top:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span>${t("বাস্তবায়ন অগ্রগতি", "Progress")}</span><strong class="mono">${c.progress}%</strong></div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%;background:${fill};"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span>${t("বাজেট ব্যবহার", "Budget Used")}</span><strong class="mono">৳${c.used.toLocaleString()} / ৳${c.alloc.toLocaleString()} Cr (${util}%)</strong></div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${util}%;background:#334155;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="col-4">
+            ${sel ? `
+              <div class="card" style="position:sticky;top:125px;">
+                <h3 class="section-title" style="border-bottom:1px solid var(--border);padding-bottom:8px;">${t("প্রমাণ ও উৎস যাচাই (Traceability)", "Evidence & Source Traceability")}</h3>
+                <div style="margin-top:10px;font-size:12.5px;">
+                  <div class="muted">${t("প্রতিশ্রুতি কোড", "Commitment ID")}</div>
+                  <div class="mono" style="font-weight:800;margin-bottom:10px;">${sel.id}</div>
+                  <div class="muted">${t("প্রাথমিক তথ্যসূত্র", "Primary Source Ref")}</div>
+                  <div class="mono" style="background:#f1f5f9;padding:7px 9px;border-radius:6px;font-weight:700;margin:4px 0 10px;">🔗 ${sel.src}</div>
+                  <div class="grid grid-2" style="margin-bottom:10px;">
+                    <div style="background:var(--surface-soft);padding:8px;border-radius:8px;"><div class="muted" style="font-size:10px;">${t("যাচাই অবস্থা", "Verification")}</div><strong style="color:var(--emerald-700);text-transform:uppercase;">${sel.evidence}</strong></div>
+                    <div style="background:var(--surface-soft);padding:8px;border-radius:8px;"><div class="muted" style="font-size:10px;">${t("সর্বশেষ আপডেট", "Updated")}</div><strong class="mono">${sel.updated}</strong></div>
+                  </div>
+                  <div class="alert-box alert-green">
+                    <strong>${t("মাঠপর্যায়ের ফলাফল:", "Observed Outcome:")}</strong>
+                    <div style="margin-top:4px;">${sel.note[state.lang]}</div>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSectors() {
+      const sec = SECTORS.find(s => s.id === state.activeSector) || SECTORS[0];
+      const node = CAUSAL_NODES.find(n => n.id === state.activeNode) || CAUSAL_NODES[3];
+      return `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          ${SECTORS.map(s => `
+            <button class="btn ${s.id === sec.id ? "btn-primary" : "btn-soft"}" onclick="state.activeSector='${s.id}';render()">
+              ${s.shortName[state.lang]} (${s.score}/100)
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="grid grid-12">
+          <div class="card col-7">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:10px;">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--emerald-700);">${sec.ministry[state.lang]}</div>
+                <h2 class="section-title" style="margin-top:2px;">${sec.name[state.lang]}</h2>
+              </div>
+              <div style="text-align:right;">
+                <div class="muted" style="font-size:10.5px;">${t("তথ্য নির্ভরযোগ্যতা", "Data Confidence")}</div>
+                <div class="mono" style="font-size:20px;font-weight:800;color:var(--emerald-700);">${sec.confidence}%</div>
+              </div>
+            </div>
+            ${sec.conflict ? `<div class="alert-box alert-amber" style="margin-top:12px;"><strong>⚠ ${t("ডেটা রিকনসিলিয়েশন ফ্ল্যাগ:", "Data Conflict Flag:")}</strong> ${sec.conflict[state.lang]}</div>` : ""}
+            <div class="grid" style="gap:8px;margin-top:12px;">
+              ${sec.indicators.map(ind => `
+                <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:11px 13px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">${ind.label[state.lang]}</div>
+                    <div class="mono muted" style="font-size:10.5px;">${t("উৎস", "Source")}: ${ind.src} · ${t("তারিখ", "Updated")}: ${ind.date}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong class="mono" style="font-size:15px;">${ind.value}</strong>
+                    <span class="pill ${ind.status === 'good' ? 'pill-green' : ind.status === 'warn' ? 'pill-amber' : 'pill-red'}">${ind.status.toUpperCase()}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card col-5">
+            <h3 class="section-title">${t("আন্তঃসেক্টর কারণ-প্রভাব নলেজ গ্রাফ", "Cross-Sector Causality Knowledge Graph")}</h3>
+            <div class="muted" style="margin-bottom:10px;">${t("নোডে ক্লিক করে আন্তঃমন্ত্রণালয় কারণ-প্রভাব দেখুন", "Click any node to inspect cross-ministry causal flow")}</div>
+
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">${t("১. মূল কারণসমূহ (Upstream Drivers)", "1. Upstream Drivers")}</div>
+            <div class="grid" style="gap:6px;">
+              ${CAUSAL_NODES.filter(n => n.role === "driver").map(n => `
+                <button class="btn btn-soft" style="justify-content:space-between;${n.id === node.id ? "border-color:#f59e0b;background:var(--amber-50);" : ""}" onclick="state.activeNode='${n.id}';render()">
+                  <span>${n.label[state.lang]}</span>
+                  <span class="mono" style="color:var(--amber-800);">${n.impact} (${n.weight})</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div style="text-align:center;color:var(--emerald-700);font-weight:800;margin:6px 0;">↓ ↓ ↓</div>
+
+            ${CAUSAL_NODES.filter(n => n.role === "hub").map(n => `
+              <button class="btn" style="width:100%;justify-content:space-between;background:${n.id === node.id ? "#e11d48" : "#fff1f2"};color:${n.id === node.id ? "#fff" : "#9f1239"};border:1px solid #fecdd3;" onclick="state.activeNode='${n.id}';render()">
+                <span>${n.label[state.lang]}</span>
+                <span class="mono">${n.impact}</span>
+              </button>
+            `).join("")}
+
+            <div style="text-align:center;color:var(--rose-700);font-weight:800;margin:6px 0;">↙ &nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">${t("২. অন্য সেক্টরে প্রভাব (Downstream Spillover)", "2. Downstream Spillover")}</div>
+            <div class="grid grid-2" style="gap:6px;">
+              ${CAUSAL_NODES.filter(n => n.role === "spillover").map(n => `
+                <button class="btn btn-soft" style="flex-direction:column;align-items:flex-start;${n.id === node.id ? "border-color:var(--emerald-700);background:var(--emerald-50);" : ""}" onclick="state.activeNode='${n.id}';render()">
+                  <span>${n.label[state.lang]}</span>
+                  <span class="mono muted" style="font-size:10.5px;">${n.impact}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div style="background:#0f172a;color:#f1f5f9;border-radius:10px;padding:12px;margin-top:12px;font-size:12.5px;">
+              <strong style="color:#6ee7b7;">${node.sector[state.lang]} · ${node.impact}</strong>
+              <p style="margin:6px 0 8px;line-height:1.5;">${node.detail[state.lang]}</p>
+              <button class="btn" style="padding:0;background:none;color:#6ee7b7;" onclick="goScreen('brief')">${t("AI Decision Brief-এ সমাধান দেখুন →", "Analyze in AI Brief →")}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBrief() {
+      const b = getBrief(state.briefIssue, state.briefFocus);
+      const optIdx = Math.min(state.selectedOptionIdx, b.options.length - 1);
+      return `
+        <div class="card no-print" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="section-title">✨ ${t("AI Decision Brief — প্রমাণ-লকড নির্বাহী সিদ্ধান্তপত্র", "AI Decision Brief — Evidence-Locked Cabinet Memo")}</h2>
+              <div class="muted">${t("AI কেবল প্রমাণ ও বিকল্প উপস্থাপন করে; চূড়ান্ত অনুমোদন দেন দায়িত্বপ্রাপ্ত মানুষ।", "AI synthesizes verified evidence & options; authorized humans make the decision.")}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill pill-green mono">${t("১২-দফা ফ্রেমওয়ার্ক সক্রিয়", "12-Point Framework Active")}</span>
+              <button class="btn btn-soft" onclick="window.print()">🖨 ${t("প্রিন্ট / PDF", "Print Memo")}</button>
+            </div>
+          </div>
+          <div class="grid grid-12" style="margin-top:12px;">
+            <select class="select col-5" onchange="state.briefIssue=this.value;state.selectedOptionIdx=0;state.createdBriefId=null;render()">
+              ${ISSUES.map(i => `<option value="${i.id}" ${state.briefIssue === i.id ? "selected" : ""}>${i.title[state.lang]}</option>`).join("")}
+            </select>
+            <input class="input col-4" value="${state.briefFocus}" oninput="state.briefFocus=this.value" placeholder="${t("ঐচ্ছিক PMO নির্দেশনা (যেমন: রমজান বা উত্তরাঞ্চল)", "Optional PMO Focus (e.g., Northern belt)")}" />
+            <button class="btn btn-primary col-3" style="justify-content:center;" onclick="state.createdBriefId=null;render()">${t("সিদ্ধান্তপত্র হালনাগাদ করুন", "Generate Brief")}</button>
+          </div>
+        </div>
+
+        <div class="grid grid-12">
+          <div class="card col-8" style="border-top:4px solid var(--emerald-800);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div class="mono" style="font-size:11px;font-weight:700;color:var(--emerald-700);">${b.ref} · PMO EXECUTIVE BRIEF</div>
+                <h3 style="margin:4px 0 0;font-size:17.5px;">${b.title[state.lang]}</h3>
+              </div>
+              <span class="pill pill-dark mono">${t("প্রমাণ আস্থা", "Confidence")}: ${b.confidence}%</span>
+            </div>
+            <div class="alert-box alert-amber" style="margin-top:10px;font-size:11.5px;">
+              ${t("ডেমো প্রোটোটাইপ · সব সংখ্যা নির্ধারিত ডেটা ইঞ্জিন (Python/SQL) থেকে গণনাকৃত—LLM দ্বারা সংখ্যা তৈরি করা হয়নি।", "Simulated Demo · Deterministic numbers only (zero LLM math; citation-locked narrative).")}
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);">${t("১. সমস্যা ও প্রভাব (Problem Definition)", "1. PROBLEM DEFINITION")}</div>
+              <p style="font-size:13.5px;margin:6px 0;color:var(--text);">${b.problem[state.lang]}</p>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">${t("২. যাচাইকৃত প্রমাণ ও তথ্যের উৎস", "2. VALIDATED EVIDENCE & PROVENANCE")}</div>
+              <div class="grid grid-3">
+                ${b.evidence.map(e => `
+                  <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:10px;">
+                    <div class="muted" style="font-size:11px;">${e.label[state.lang]}</div>
+                    <div class="mono" style="font-size:14px;font-weight:800;margin:4px 0;">${e.val}</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+                      <span class="pill pill-green mono">${e.src}</span>
+                      <span class="mono muted">${e.dt}</span>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">${t("৩. সম্ভাব্য মূল কারণ (পক্ষে ও বিপক্ষে প্রমাণ)", "3. ROOT CAUSES (EVIDENCE FOR & AGAINST)")}</div>
+              ${b.causes.map(c => `
+                <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${c.cause[state.lang]}</strong><span class="pill pill-sky mono">${t("প্রভাব ভার", "Weight")}: ${c.weight}%</span></div>
+                  <div class="grid grid-2">
+                    <div class="alert-box alert-green"><strong>${t("পক্ষে প্রমাণ:", "Supporting:")}</strong> ${c.f[state.lang]}</div>
+                    <div class="alert-box" style="background:var(--surface-soft);"><strong>${t("সীমাবদ্ধতা/বিপক্ষে:", "Counter-note:")}</strong> ${c.a[state.lang]}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">${t("৪. সিদ্ধান্তের বিকল্পসমূহ (অনুমোদনের জন্য একটি নির্বাচন করুন)", "4. POLICY OPTIONS COMPARISON (SELECT TO APPROVE)")}</div>
+              <table class="memo-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;"></th>
+                    <th>${t("বিকল্প নীতি", "Policy Option")}</th>
+                    <th>${t("ব্যয়", "Cost")}</th>
+                    <th>${t("সময়", "Lead")}</th>
+                    <th>${t("প্রত্যাশিত ফল", "Projected Outcome")}</th>
+                    <th>${t("ঝুঁকি", "Risk")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${b.options.map((o, idx) => `
+                    <tr class="clickable" style="${idx === optIdx ? "background:var(--emerald-50);" : ""}" onclick="state.selectedOptionIdx=${idx};render()">
+                      <td style="text-align:center;"><input type="radio" name="bopt" ${idx === optIdx ? "checked" : ""} style="accent-color:var(--emerald-800);" /></td>
+                      <td><strong>${o.title[state.lang]}</strong></td>
+                      <td class="mono"><strong>৳${o.cost} Cr</strong></td>
+                      <td class="mono">${o.days}d</td>
+                      <td style="color:var(--emerald-800);font-weight:600;">${o.relief[state.lang]}</td>
+                      <td><span class="pill ${o.risk==='Low'?'pill-green':o.risk==='Medium'?'pill-amber':'pill-red'}">${o.risk}</span></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-4 grid" style="gap:14px;align-content:start;">
+            <div class="card">
+              <h4 class="section-title">✓ ${t("সিদ্ধান্ত-পূর্ব যাচাই (Pre-Decision Checks)", "Pre-Decision Governance Checks")}</h4>
+              <div class="grid" style="gap:8px;margin-top:10px;">
+                ${b.checks.map(chk => `
+                  <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px;">
+                    <div style="display:flex;justify-content:space-between;font-weight:700;">
+                      <span>${chk.k[state.lang]}</span>
+                      <span>${chk.s === "ok" ? "✅" : "⚠️"}</span>
+                    </div>
+                    <div class="muted" style="font-size:11.5px;margin-top:2px;">${chk.n[state.lang]}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card no-print" style="background:linear-gradient(180deg,#064e3b,#0f172a);color:#fff;">
+              <h3 class="section-title" style="color:#fff;">🛡 ${t("মানবিক অনুমোদন গেট (Human Approval)", "Human Authority Approval Gate")}</h3>
+              <p style="font-size:11.5px;color:#cbd5e1;margin:6px 0 12px;">
+                ${t("AI নির্দেশ জারি করতে পারে না। অনুমোদন দিলে Action Tracker-এ লাইভ Decision ID তৈরি হবে।", "AI cannot authorize directives. Approval creates a live Decision ID in the Action Tracker.")}
+              </p>
+              ${state.portal === "citizen" ? `
+                <div class="alert-box" style="background:rgba(255,255,255,0.12);color:#fde68a;">
+                  🔒 ${t("নাগরিক মোডে অনুমোদন নিষ্ক্রিয়। PMO Room মোডে যান।", "Approval restricted to PMO Room mode.")}
+                </div>
+              ` : `
+                <label style="font-size:11px;color:#a7f3d0;">${t("অনুমোদনকারী কর্তৃপক্ষ", "Approving Authority")}</label>
+                <input class="input" style="width:100%;margin:4px 0 10px;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);" value="${state.approver}" oninput="state.approver=this.value" />
+                <button class="btn btn-approve" onclick="approveCurrentBrief()">${t("সিদ্ধান্ত অনুমোদন ও Action Tracker-এ পাঠান", "Approve & Dispatch to Action Tracker")}</button>
+                ${state.createdBriefId ? `
+                  <div style="margin-top:10px;background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.5);border-radius:8px;padding:10px;font-size:12px;">
+                    <div><strong>${t("সফলভাবে অনুমোদিত:", "Approved:")}</strong> <span class="mono">${state.createdBriefId}</span></div>
+                    <button class="btn" style="padding:0;margin-top:6px;background:none;color:#fff;text-decoration:underline;" onclick="goScreen('actions')">${t("Action Tracker-এ লাইভ দেখুন →", "Inspect in Action Tracker →")}</button>
+                  </div>
+                ` : ""}
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScenarioOutputHtml() {
+      const sim = simulate();
+      const w = 520, h = 195, px = 40, py = 24, minV = 5.5, maxV = 12.8;
+      const toX = (i) => px + (i / (sim.series.length - 1)) * (w - px * 2);
+      const toY = (v) => h - py - ((v - minV) / (maxV - minV)) * (h - py * 2);
+      const areaPts = sim.series.map((p, i) => `${toX(i)},${toY(p.simv)}`).join(" ") + ` ${toX(sim.series.length - 1)},${h - py} ${toX(0)},${h - py}`;
+
+      return `
+        <div class="grid grid-4">
+          <div class="card"><div class="muted" style="font-size:11px;">${t("সম্ভাব্য মূল্যহ্রাস", "Price Relief")}</div><div class="mono" style="font-size:21px;font-weight:800;color:var(--emerald-700);">-${sim.relief}%</div></div>
+          <div class="card"><div class="muted" style="font-size:11px;">${t("বাজেট ব্যয়", "Fiscal Cost")}</div><div class="mono" style="font-size:21px;font-weight:800;">৳${sim.cost} Cr</div></div>
+          <div class="card"><div class="muted" style="font-size:11px;">${t("সুরক্ষিত পরিবার", "Households")}</div><div class="mono" style="font-size:21px;font-weight:800;color:var(--emerald-700);">${sim.households}L</div></div>
+          <div class="card"><div class="muted" style="font-size:11px;">${t("ঝুঁকি সূচক", "Risk Drop")}</div><div class="mono" style="font-size:21px;font-weight:800;">86 → <span style="color:var(--emerald-700);">${sim.riskAfter}</span></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:13.5px;">${t("৬-মাসের খাদ্য মূল্যস্ফীতি প্রক্ষেপণ (কিছু না করা বনাম হস্তক্ষেপ)", "6-Month Food Inflation Trajectory (Baseline vs. Simulated)")}</strong>
+            <div style="font-size:11.5px;font-weight:700;">
+              <span style="color:var(--rose-700);margin-right:12px;">--- ${t("হস্তক্ষেপ ছাড়া", "No Action")}</span>
+              <span style="color:var(--emerald-700);">━━ ${t("সিমুলেটেড নীতি", "Simulated Policy")}</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
+            ${[6,8,10,12].map(tk => `<line x1="${px}" y1="${toY(tk)}" x2="${w-px}" y2="${toY(tk)}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="${px-8}" y="${toY(tk)+3}" text-anchor="end" font-size="10" fill="#64748b">${tk}%</text>`).join("")}
+            <polygon fill="#10b981" opacity="0.1" points="${areaPts}" />
+            <polyline fill="none" stroke="#e11d48" stroke-width="2.3" stroke-dasharray="5 4" points="${sim.series.map((p,i)=>`${toX(i)},${toY(p.base)}`).join(" ")}" />
+            <polyline fill="none" stroke="#059669" stroke-width="3.2" points="${sim.series.map((p,i)=>`${toX(i)},${toY(p.simv)}`).join(" ")}" />
+            ${sim.series.map((p,i) => `
+              <circle cx="${toX(i)}" cy="${toY(p.base)}" r="3.5" fill="#e11d48" />
+              <circle cx="${toX(i)}" cy="${toY(p.simv)}" r="4.8" fill="#059669" stroke="#fff" stroke-width="1.6" />
+              <text x="${toX(i)}" y="${toY(p.simv)-10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">${p.simv}%</text>
+              <text x="${toX(i)}" y="${h-5}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${p.m[state.lang]}</text>
+            `).join("")}
+          </svg>
+          <div class="alert-box alert-green" style="margin-top:8px;">
+            ${t(`৳${sim.cost} কোটি ব্যয়ে ${sim.days} দিনের মধ্যে খাদ্য মূল্যস্ফীতি ${sim.relief}% হ্রাস ও ${sim.households} লক্ষ ঝুঁকিপূর্ণ পরিবার সুরক্ষিত হতে পারে।`, `Projected ${sim.relief}% inflation relief within ${sim.days} days at BDT ${sim.cost} Cr, shielding ${sim.households}L vulnerable households.`)}
+          </div>
+        </div>
+      `;
+    }
+
+    window.applySimPreset = (oms, fuel, tariff, monitor) => {
+      state.sim = { oms, fuel, tariff, monitor };
+      state.simDispatchedId = null;
+      render();
+    };
+
+    window.updateScenarioLive = (key, val) => {
+      state.sim[key] = Number(val);
+      const lbl = document.getElementById("sim-lbl-" + key);
+      if (lbl) lbl.textContent = (key === "oms" ? "+" : key === "monitor" ? "" : "-") + state.sim[key] + "%";
+      const out = document.getElementById("scenarioOutput");
+      if (out) out.innerHTML = renderScenarioOutputHtml();
+    };
+
+    function renderScenario() {
+      return `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">🎛 ${t("Scenario Lab — নীতিগত সিদ্ধান্তের তাৎক্ষণিক সিমুলেশন", "Scenario Lab — Policy Impact Simulator")}</h2>
+            <div class="muted">${t("প্রিসেট বাটনে ক্লিক করুন বা স্লাইডার সরিয়ে বাজেট ব্যয়, মূল্যহ্রাস ও ৬-মাসের প্রভাব দেখুন", "Pick a preset or drag sliders to compare fiscal outlay & 6-month trajectory")}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="applySimPreset(70,25,30,80)">${t("সমন্বিত স্বস্তি প্যাকেজ", "Balanced Relief")}</button>
+            <button class="btn btn-soft" onclick="applySimPreset(95,40,60,90)">${t("সর্বোচ্চ বাজার হস্তক্ষেপ", "Max Intervention")}</button>
+            <button class="btn btn-soft" onclick="applySimPreset(30,10,0,85)">${t("বাজেট-সাশ্রয়ী", "Fiscal-Conservative")}</button>
+          </div>
+        </div>
+
+        <div class="grid grid-12">
+          <div class="card col-5">
+            <h3 class="section-title" style="margin-bottom:12px;">${t("নীতিগত লিভার (Policy Levers)", "Policy Intervention Levers")}</h3>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>${t("১. মোবাইল OMS ও ভর্তুকি বৃদ্ধি", "1. Mobile OMS Expansion")}</span><span id="sim-lbl-oms" class="mono" style="color:var(--emerald-700);">+${state.sim.oms}%</span></div>
+              <input type="range" class="range" min="0" max="100" value="${state.sim.oms}" oninput="updateScenarioLive('oms', this.value)" />
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>${t("২. কৃষি পরিবহনে ডিজেল/টোল ছাড়", "2. Agri-Freight Rebate")}</span><span id="sim-lbl-fuel" class="mono" style="color:var(--emerald-700);">-${state.sim.fuel}%</span></div>
+              <input type="range" class="range" min="0" max="50" value="${state.sim.fuel}" oninput="updateScenarioLive('fuel', this.value)" />
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>${t("৩. আমদানি শুল্ক হ্রাস", "3. Essential Import Tariff Cut")}</span><span id="sim-lbl-tariff" class="mono" style="color:var(--emerald-700);">-${state.sim.tariff}%</span></div>
+              <input type="range" class="range" min="0" max="100" value="${state.sim.tariff}" oninput="updateScenarioLive('tariff', this.value)" />
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>${t("৪. বাজার ও বন্দর তদারকি", "4. Market & Port Green-Lane")}</span><span id="sim-lbl-monitor" class="mono" style="color:var(--emerald-700);">${state.sim.monitor}%</span></div>
+              <input type="range" class="range" min="0" max="100" value="${state.sim.monitor}" oninput="updateScenarioLive('monitor', this.value)" />
+            </div>
+            ${state.portal !== "citizen" ? `
+              <button class="btn btn-dark" style="width:100%;justify-content:center;" onclick="dispatchSimulated()">✨ ${t("এই প্যাকেজ অনুমোদন ও Action Tracker-এ পাঠান", "Authorize & Send to Action Tracker")}</button>
+              ${state.simDispatchedId ? `<div class="alert-box alert-green" style="margin-top:8px;display:flex;justify-content:space-between;"><strong class="mono">${state.simDispatchedId}</strong><button class="btn" style="padding:0;background:none;color:var(--emerald-800);text-decoration:underline;" onclick="goScreen('actions')">${t("ট্র্যাকারে দেখুন →", "View Tracker →")}</button></div>` : ""}
+            ` : ""}
+          </div>
+
+          <div class="col-7 grid" id="scenarioOutput" style="gap:12px;">
+            ${renderScenarioOutputHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActions() {
+      const decs = getVisibleDecisions();
+      const delayed = decs.filter(d => d.status === "delayed");
+      const logs = state.portal === "citizen" ? state.auditLogs.filter(a => a.zone !== "PMO") : state.auditLogs;
+
+      return `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">${t("Government Action Tracker — বাস্তবায়ন, সমন্বয় ও জবাবদিহি", "Government Action Tracker — Directives, Milestones & Bottlenecks")}</h2>
+            <div class="muted">${t("যেকোনো মাইলস্টোনে ক্লিক করে অগ্রগতি আপডেট করুন এবং Audit Trail-এ রেকর্ড দেখুন", "Click any milestone to update progress & record a tamper-evident audit entry")}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="state.scanOpen=!state.scanOpen;render()">🤖 ${t("AI Bottleneck Scan চালান", "Run AI Bottleneck Scan")}</button>
+            ${state.portal !== "citizen" ? `<button class="btn btn-soft" onclick="resetDemo()">↺ ${t("ডেমো রিসেট", "Reset Demo")}</button>` : ""}
+          </div>
+        </div>
+
+        ${state.scanOpen ? `
+          <div class="alert-box alert-amber" style="margin-bottom:14px;">
+            <strong>🤖 ${t("AI স্বয়ংক্রিয় সমন্বয় ও বিলম্ব স্ক্যান ফলাফল", "AI Automated Bottleneck & Coordination Scan")}</strong>
+            <div class="grid grid-3" style="margin-top:8px;">
+              <div class="card" style="padding:10px;"><strong style="color:var(--rose-700);">${t("১. বিলম্বিত প্রকল্প সতর্কতা", "1. Delayed Alert")}</strong><p style="margin:4px 0 0;font-size:11.5px;">${delayed.length ? delayed.map(d=>d.id).join(", ") + " — " + t("বাজেট ব্যয় চললেও মাঠ ডেলিভারি পিছিয়ে আছে।", "Spend ongoing while delivery lags.") : t("কোনো প্রকল্প বিলম্বিত নেই!", "Zero delayed directives!")}</p></div>
+              <div class="card" style="padding:10px;"><strong style="color:var(--amber-800);">${t("২. আন্তঃমন্ত্রণালয় সমন্বয়", "2. Inter-Ministry Handoff")}</strong><p style="margin:4px 0 0;font-size:11.5px;">${t("খাদ্য মন্ত্রণালয় (OMS) ও নৌপরিবহন মন্ত্রণালয়ের পোর্ট গ্রিন-লেন সিঙ্ক প্রয়োজন।", "Food & Shipping ministries require port green-lane sync.")}</p></div>
+              <div class="card" style="padding:10px;"><strong style="color:var(--emerald-800);">${t("৩. স্বাধীন মূল্যায়ন সুপারিশ", "3. Independent Audit")}</strong><p style="margin:4px 0 0;font-size:11.5px;">${t("DEC-2026-098 এর ৮৪ উপজেলায় সিভিল সার্জন ও নাগরিক এসএমএস যাচাই চালু করুন।", "Trigger citizen SMS audit across 84 upazilas.")}</p></div>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="grid grid-12">
+          <div class="col-8 grid" style="gap:12px;">
+            ${decs.map(d => `
+              <div class="card" style="${d.isNew ? "border-color:var(--emerald-600);box-shadow:0 0 0 2px rgba(16,185,129,0.2);" : ""}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="pill pill-dark mono">${d.id}</span>
+                      ${d.isNew ? `<span class="pill pill-green">${t("নতুন অনুমোদিত", "NEWLY APPROVED")}</span>` : ""}
+                      <span class="pill pill-sky">${d.handoff ? d.handoff[state.lang] : d.ministry[state.lang]}</span>
+                    </div>
+                    <h3 style="margin:6px 0 2px;font-size:14.5px;">${d.title[state.lang]}</h3>
+                    <div class="muted" style="font-size:11.5px;">${t("অনুমোদন:", "Approved by:")} ${d.approvedBy} · <strong class="mono">৳${d.budgetCr} Cr</strong> · ${t("সময়সীমা:", "Due:")} <span class="mono">${d.deadline}</span></div>
+                  </div>
+                  <span class="pill ${d.status === 'completed' ? 'pill-green' : d.status === 'delayed' ? 'pill-red' : 'pill-amber'} mono">${d.progress}% ${d.status.toUpperCase()}</span>
+                </div>
+                <div class="progress-track" style="margin:10px 0;"><div class="progress-fill" style="width:${d.progress}%;background:${d.status === 'delayed' ? '#e11d48' : '#059669'};"></div></div>
+                ${d.delayReason ? `<div class="alert-box alert-rose" style="margin-bottom:8px;font-size:11.5px;"><strong>${t("বিলম্বের কারণ:", "Delay Cause:")}</strong> ${d.delayReason[state.lang]}</div>` : ""}
+                <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">${t("মাইলস্টোন (ক্লিক করে আপডেট করুন)", "EXECUTION MILESTONES (CLICK TO TOGGLE)")}</div>
+                <div class="grid" style="gap:6px;">
+                  ${d.milestones.map(m => `
+                    <button class="btn btn-soft" style="justify-content:space-between;${m.done ? "background:var(--emerald-50);border-color:#a7f3d0;text-decoration:line-through;color:#64748b;" : ""}" onclick="toggleMilestone('${d.id}','${m.id}')">
+                      <span>${m.done ? "☑" : "☐"} ${m.title[state.lang]}</span>
+                      <span class="mono muted" style="font-size:10.5px;">${m.due}</span>
+                    </button>
+                  `).join("")}
+                </div>
+                <div class="grid grid-2" style="margin-top:10px;font-size:12px;">
+                  <div style="background:var(--surface-soft);padding:8px 10px;border-radius:8px;"><strong>${t("প্রত্যাশিত ফল:", "Expected:")}</strong> ${d.expected[state.lang]}</div>
+                  <div style="background:var(--emerald-50);padding:8px 10px;border-radius:8px;"><strong>${t("বর্তমান/প্রকৃত ফল:", "Observed:")}</strong> ${d.actual[state.lang]}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="col-4">
+            <div class="card" style="position:sticky;top:125px;">
+              <h3 class="section-title" style="border-bottom:1px solid var(--border);padding-bottom:8px;">🛡 ${t("অডিট ও জবাবদিহি লগ (Audit Trail)", "Tamper-Evident Audit Trail")}</h3>
+              <div class="grid" style="gap:8px;margin-top:10px;max-height:500px;overflow-y:auto;">
+                ${logs.map(l => `
+                  <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:11.5px;">
+                    <div class="mono muted" style="display:flex;justify-content:space-between;font-size:10px;"><span>${l.id} · ${l.zone}</span><span>${l.ts}</span></div>
+                    <div style="font-weight:600;margin-top:4px;color:var(--text);">${l.action[state.lang]}</div>
+                    <div class="muted" style="font-size:10.5px;margin-top:2px;">${t("ব্যবহারকারী:", "Actor:")} ${l.actor}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransparency() {
+      const hiddenCount = COMMITMENTS.filter(c => !c.pub).length + state.decisions.filter(d => !d.pub).length;
+      const pubComs = COMMITMENTS.filter(c => c.pub);
+      const decs = getVisibleDecisions();
+      const zones = [
+        { title: "1. Public Zone", desc: t("প্রকাশযোগ্য জাতীয় সূচক, প্রতিশ্রুতি ও নাগরিক ফলাফল", "Public indicators & verified outcomes"), active: state.portal === "citizen", lock: false },
+        { title: "2. Govt Internal Zone", desc: t("মন্ত্রণালয়ের সমন্বয়, বিলম্ব ও নীতিগত খসড়া", "Inter-ministry coordination & drafts"), active: state.portal !== "citizen", lock: false },
+        { title: "3. Restricted Zone", desc: t("ব্যক্তিগত তদন্ত ও সীমিত অডিট রেকর্ড", "Investigation & role-restricted audit"), active: false, lock: true },
+        { title: "4. Critical Security Zone", desc: t("জাতীয় নিরাপত্তা তথ্য (পাবলিক AI বা ওয়েবে উন্মুক্ত নয়)", "Air-gapped national security (excluded from web)"), active: false, lock: true }
+      ];
+
+      return `
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 class="section-title">🛡 ${t("Public Transparency & ৪-স্তরের নিরাপত্তা অঞ্চল (Security Zones)", "Public Transparency & 4-Zone Access Control")}</h2>
+              <div class="muted">${t("একই ডেটাবেস—কিন্তু পোর্টাল মোড অনুযায়ী গোপন ও অভ্যন্তরীণ তথ্য স্বয়ংক্রিয়ভাবে ফিল্টার হয়", "Three experiences on one sovereign core—filtered strictly by role & zone")}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${["pmo","audit","citizen"].map(m => `
+                <button class="btn ${state.portal === m ? "btn-primary" : "btn-soft"}" onclick="setPortal('${m}')">
+                  ${m === "pmo" ? t("PMO রুম", "PMO Room") : m === "audit" ? t("অডিট পোর্টাল", "Audit Portal") : t("নাগরিক পোর্টাল", "Citizen Portal")}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="grid grid-4" style="margin-top:12px;">
+            ${zones.map(z => `
+              <div class="card" style="padding:12px;${z.active ? "border-color:var(--emerald-600);background:var(--emerald-50);" : "background:var(--surface-soft);"}">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>${z.title}</span><span>${z.lock ? "🔒" : "👁"}</span></div>
+                <div class="muted" style="font-size:11.5px;margin-top:4px;">${z.desc}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          ${state.portal === "citizen" ? `
+            <div class="alert-box alert-green" style="margin-top:12px;">
+              ✓ ${t(`নাগরিক মোড সক্রিয়: ${hiddenCount}টি অভ্যন্তরীণ মন্ত্রিপরিষদ নথি ও সংবেদনশীল বিলম্ব-নোট স্বয়ংক্রিয়ভাবে [Protected · Govt Internal Zone] হিসেবে মাস্ক করা হয়েছে।`, `Citizen Mode Active: ${hiddenCount} internal cabinet items & sensitive notes automatically masked as [Protected · Govt Internal Zone].`)}
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">${t("নাগরিকের জন্য প্রকাশযোগ্য প্রতিশ্রুতি অগ্রগতি", "Publicly Verified Commitment Progress")}</h3>
+            ${pubComs.map(c => `
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;font-size:12.5px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${c.title[state.lang]}</strong><strong class="mono" style="color:var(--emerald-700);">${c.progress}%</strong></div>
+                <div class="progress-track" style="margin:6px 0;"><div class="progress-fill" style="width:${c.progress}%;background:#059669;"></div></div>
+                <div class="muted" style="font-size:11.5px;">${c.note[state.lang]}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="card">
+            <h3 class="section-title" style="margin-bottom:10px;">${t("সিদ্ধান্তের পর মানুষের জীবনে প্রভাব ও নাগরিক যাচাই", "Post-Decision Impact & Citizen Verification")}</h3>
+            <div class="alert-box" style="background:var(--sky-50);border:1px solid #bae6fd;color:var(--sky-800);margin-bottom:10px;font-size:12px;">
+              📱 <strong>${t("নাগরিক SMS ও ফিল্ড ফিডব্যাক (নমুনা):", "Citizen SMS Verification Feed:")}</strong> ${t("১২,৪৮০ নাগরিক যাচাইয়ে ৮৯% পয়েন্টে OMS পণ্য প্রাপ্তি নিশ্চিত হয়েছে।", "12,480 citizen SMS responses confirmed 89% OMS stock availability.")}
+            </div>
+            ${decs.map(d => `
+              <div style="border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;font-size:12.5px;">
+                <div style="display:flex;justify-content:space-between;"><strong class="mono" style="color:var(--emerald-800);">${d.id}</strong><span class="mono muted">৳${d.budgetCr} Cr</span></div>
+                <div style="font-weight:700;margin:4px 0;">${d.title[state.lang]}</div>
+                <div class="alert-box alert-green" style="padding:7px 9px;font-size:11.5px;"><strong>${t("বর্তমান ফল:", "Measured Result:")}</strong> ${d.actual[state.lang]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- CONTROLLER ----------
+    window.goScreen = (sc) => { state.screen = sc; render(); };
+    window.selectDiv = (id) => { state.selectedDiv = id; render(); };
+    window.openBrief = (id) => { state.briefIssue = id; state.selectedOptionIdx = 0; state.createdBriefId = null; state.screen = "brief"; render(); };
+    window.openSector = (id) => { state.activeSector = id; state.screen = "sectors"; render(); };
+    window.setPortal = (p) => { state.portal = p; render(); };
+    window.approveCurrentBrief = () => {
+      const b = getBrief(state.briefIssue, state.briefFocus);
+      const opt = b.options[Math.min(state.selectedOptionIdx, b.options.length - 1)];
+      state.createdBriefId = approveDecision(b.title, opt.cost, opt.relief);
+      render();
+    };
+    window.dispatchSimulated = () => {
+      const sim = simulate();
+      state.simDispatchedId = approveDecision(
+        { bn: `Scenario Lab প্যাকেজ: OMS +${state.sim.oms}%, পরিবহন রিবেট ${state.sim.fuel}%`, en: `Scenario Lab Package: OMS +${state.sim.oms}%, Freight Cut ${state.sim.fuel}%` },
+        sim.cost,
+        { bn: `${sim.days} দিনে মূল্যস্ফীতি -${sim.relief}% ও ${sim.households} লক্ষ পরিবার সুরক্ষা`, en: `-${sim.relief}% inflation in ${sim.days} days; ${sim.households}L households shielded` }
+      );
+      render();
+    };
+    window.toggleMilestone = toggleMilestone;
+    window.resetDemo = resetDemo;
+
+    function updateClock() {
+      const el = document.getElementById("bannerRight");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = "DHAKA BST · " + now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " · 24 DEC 2026";
+    }
+
+    function render() {
+      document.getElementById("bannerLeft").textContent = t(
+        "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার · প্রধানমন্ত্রীর কার্যালয় (প্রস্তাবিত পাইলট আর্কিটেকচার)",
+        "Government of the People's Republic of Bangladesh · PMO Proposed Pilot Architecture"
+      );
+      updateClock();
+
+      document.getElementById("brandSub").textContent = t(
+        "বাংলাদেশ জাতীয় উন্নয়ন ও সিদ্ধান্ত বুদ্ধিমত্তা প্ল্যাটফর্ম",
+        "Bangladesh National Development Intelligence Platform"
+      );
+
+      document.getElementById("portalSwitch").innerHTML = ["pmo", "audit", "citizen"].map(m => `
+        <button class="portal-btn ${state.portal === m ? "active" : ""}" onclick="setPortal('${m}')">
+          ${m === "pmo" ? t("PMO রুম", "PMO Room") : m === "audit" ? t("অডিট জোন", "Audit Zone") : t("নাগরিক পোর্টাল", "Citizen View")}
+        </button>
+      `).join("");
+
+      const langBtn = document.getElementById("langToggle");
+      langBtn.textContent = state.lang === "bn" ? "🌐 English" : "🌐 বাংলা";
+      langBtn.onclick = () => { state.lang = state.lang === "bn" ? "en" : "bn"; render(); };
+
+      const cueBtn = document.getElementById("cueToggle");
+      cueBtn.textContent = "🎬 " + t("প্রেজেন্টেশন গাইড", "Presenter Cue");
+      cueBtn.className = "top-btn " + (state.showCue ? "cue-active" : "");
+      cueBtn.onclick = () => { state.showCue = !state.showCue; render(); };
+
+      document.getElementById("tickerBar").innerHTML = `
+        <span style="font-weight:800;color:var(--emerald-800);">${t("লাইভ জাতীয় পালস:", "LIVE PULSE:")}</span>
+        <span class="tick-item">${t("খাদ্য মূল্যস্ফীতি:", "Food Infl:")} <span class="tick-up mono">11.2%</span></span>
+        <span class="tick-item">${t("সরকারি মজুত:", "Grain Stock:")} <span class="tick-ok mono">14.8L MT</span></span>
+        <span class="tick-item">${t("মোটা চাল (গড়):", "Coarse Rice:")} <span class="tick-up mono">৳54/kg</span></span>
+        <span class="tick-item">${t("ADP বাস্তবায়ন:", "ADP Spend:")} <strong class="mono">58.4%</strong></span>
+        <span class="tick-item">${t("উপজেলা ওষুধ মজুত:", "Upazila Meds:")} <span class="tick-up mono">74.5%</span></span>
+        <span class="tick-item">${t("সক্রিয় OMS হাব:", "Active OMS:")} <span class="tick-ok mono">382/500</span></span>
+      `;
+
+      const cueBar = document.getElementById("videoCueBar");
+      cueBar.classList.toggle("hidden", !state.showCue);
+      document.getElementById("videoCueText").innerHTML = `<strong>${t("২-মিনিট প্রেজেন্টেশন ফ্লো:", "2-Min Flow:")}</strong> ${t(
+        "(১) বিভাগীয় ম্যাপ → (২) ৩-এ ক্রস-সেক্টর গ্রাফ → (৩) ৪-এ AI Brief ও 'Approve' → (৪) ৫-এ প্রিসেট/স্লাইডার → (৫) ৬-এ মাইলস্টোন টগল → (৬) ৭-এ নাগরিক পোর্টাল!",
+        "(1) Overview Map → (2) Cross-Sector Graph → (3) AI Brief Approve → (4) Scenario Presets/Sliders → (5) Action Tracker → (6) Citizen Portal!"
+      )}`;
+      const hideCue = document.getElementById("hideCueBtn");
+      hideCue.textContent = t("লুকান (রেকর্ডিং শুরু)", "Hide");
+      hideCue.onclick = () => { state.showCue = false; render(); };
+
+      const tabs = [
+        { id: "overview", bn: "১. জাতীয় পরিস্থিতি", en: "1. National Overview" },
+        { id: "commitments", bn: "২. প্রতিশ্রুতি পর্যবেক্ষণ", en: "2. Commitments" },
+        { id: "sectors", bn: "৩. সেক্টর ইন্টেলিজেন্স", en: "3. Sector Intelligence" },
+        { id: "brief", bn: "৪. AI সিদ্ধান্তপত্র", en: "4. AI Decision Brief" },
+        { id: "scenario", bn: "৫. সিনারিও ল্যাব", en: "5. Scenario Lab" },
+        { id: "actions", bn: "৬. অ্যাকশন ট্র্যাকার", en: "6. Action Tracker", count: state.decisions.length },
+        { id: "transparency", bn: "৭. জনস্বচ্ছতা পোর্টাল", en: "7. Citizen Portal" }
+      ];
+      document.getElementById("navTabs").innerHTML = tabs.map(tb => `
+        <button class="nav-tab ${state.screen === tb.id ? "active" : ""}" onclick="goScreen('${tb.id}')">
+          <span>${tb[state.lang]}</span>
+          ${tb.count !== undefined ? `<span class="badge-count">${tb.count}</span>` : ""}
+        </button>
+      `).join("");
+
+      const root = document.getElementById("appRoot");
+      if (state.screen === "overview") root.innerHTML = renderOverview();
+      else if (state.screen === "commitments") root.innerHTML = renderCommitments();
+      else if (state.screen === "sectors") root.innerHTML = renderSectors();
+      else if (state.screen === "brief") root.innerHTML = renderBrief();
+      else if (state.screen === "scenario") root.innerHTML = renderScenario();
+      else if (state.screen === "actions") root.innerHTML = renderActions();
+      else root.innerHTML = renderTransparency();
+
+      document.getElementById("footerLeft").innerHTML = `<strong>BNDIP</strong> · ${t("প্রস্তাবিত বাংলাদেশ জাতীয় উন্নয়ন ও সিদ্ধান্ত বুদ্ধিমত্তা প্ল্যাটফর্ম (Standalone Browser Prototype)", "Proposed Bangladesh National Development Intelligence Platform (Standalone Prototype)")}`;
+      document.getElementById("footerRight").textContent = t("মূলনীতি: AI প্রমাণসহ পরামর্শ দেয়; চূড়ান্ত সিদ্ধান্ত নেন দায়িত্বপ্রাপ্ত মানুষ", "Principle: AI advises with evidence; authorized humans decide");
+    }
+
+    setInterval(updateClock, 1000);
+    render();
+  </script>
+</body>
+</html>

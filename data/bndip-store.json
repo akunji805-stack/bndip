@@ -1,0 +1,320 @@
+{
+  "commitments": [
+    {
+      "id": "COM-01",
+      "title": {
+        "bn": "নিত্যপ্রয়োজনীয় খাদ্যপণ্যের মূল্যস্ফীতি ৭.৫%-এর নিচে নামিয়ে আনা",
+        "en": "Bring Essential Food Inflation Below 7.5% via Supply Reform"
+      },
+      "sectorId": "food_agri",
+      "ministry": {
+        "bn": "খাদ্য, বাণিজ্য ও কৃষি মন্ত্রণালয়",
+        "en": "Food, Commerce & Agriculture"
+      },
+      "budgetAllocatedCr": 4850,
+      "budgetUtilizedCr": 3120,
+      "progress": 54,
+      "status": "needs_coordination",
+      "evidenceStatus": "verified",
+      "sourceRef": "NP-MANIFESTO-2026 §4.2 / iBAS++",
+      "lastUpdated": "2026-12-22",
+      "outcomeNote": {
+        "bn": "মজুত লক্ষ্যমাত্রা পূরণ হলেও পরিবহন ও বাজার তদারকি সমন্বয়ে ঘাটতি",
+        "en": "Buffer grain stock achieved; freight & market monitoring coordination lagging"
+      },
+      "publicVisible": true
+    },
+    {
+      "id": "COM-02",
+      "title": {
+        "bn": "জেলা-উপজেলা পর্যায়ে ৫০০টি সক্রিয় OMS ও টিসিবি স্মার্ট কার্ড পয়েন্ট",
+        "en": "500 Active District-Upazila OMS & Smart Card TCB Hubs"
+      },
+      "sectorId": "food_agri",
+      "ministry": {
+        "bn": "বাণিজ্য ও খাদ্য মন্ত্রণালয়",
+        "en": "Commerce & Food Ministries"
+      },
+      "budgetAllocatedCr": 2100,
+      "budgetUtilizedCr": 1640,
+      "progress": 76,
+      "status": "on_track",
+      "evidenceStatus": "verified",
+      "sourceRef": "TCB-OPS-2026",
+      "lastUpdated": "2026-12-21",
+      "outcomeNote": {
+        "bn": "৩৮২টি হাব ডিজিটাল এনআইডি যাচাইয়ে চালু; ১১৮টি প্রক্রিয়াধীন",
+        "en": "382 hubs active with digital NID verification; 118 in rollout"
+      },
+      "publicVisible": true
+    },
+    {
+      "id": "COM-03",
+      "title": {
+        "bn": "সকল উপজেলা স্বাস্থ্য কমপ্লেক্সে ৯২% অপরিহার্য ওষুধের প্রাপ্যতা",
+        "en": "92% Essential Medicine Availability in All Upazila Hospitals"
+      },
+      "sectorId": "health",
+      "ministry": {
+        "bn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+        "en": "Ministry of Health"
+      },
+      "budgetAllocatedCr": 3200,
+      "budgetUtilizedCr": 1890,
+      "progress": 58,
+      "status": "delayed",
+      "evidenceStatus": "partial",
+      "sourceRef": "DGHS-PROC-2026",
+      "lastUpdated": "2026-12-19",
+      "outcomeNote": {
+        "bn": "EDCL উৎপাদন ও জেলা স্টোর অটোমেশনে ৩ মাসের বিলম্ব",
+        "en": "3-month lag in EDCL supply & district warehouse digitization"
+      },
+      "publicVisible": true
+    },
+    {
+      "id": "COM-04",
+      "title": {
+        "bn": "বার্ষিক উন্নয়ন কর্মসূচি (ADP) বাস্তবায়ন ন্যূনতম ৮৫% নিশ্চিতকরণ",
+        "en": "Ensure Minimum 85% Annual Development Program (ADP) Execution"
+      },
+      "sectorId": "economy",
+      "ministry": {
+        "bn": "অর্থ ও পরিকল্পনা মন্ত্রণালয়",
+        "en": "Finance & Planning Ministries"
+      },
+      "budgetAllocatedCr": 265000,
+      "budgetUtilizedCr": 154760,
+      "progress": 58,
+      "status": "needs_coordination",
+      "evidenceStatus": "verified",
+      "sourceRef": "iBAS-ADP-2026 / IMED",
+      "lastUpdated": "2026-12-20",
+      "outcomeNote": {
+        "bn": "Q2 শেষে ৫৮.৪% ব্যয়; ধীরগতির ১২টি মেগা প্রকল্প চিহ্নিত",
+        "en": "58.4% spent at Q2 close; 12 slow-moving mega projects flagged"
+      },
+      "publicVisible": true
+    },
+    {
+      "id": "COM-05",
+      "title": {
+        "bn": "মাধ্যমিক ঝরে পড়া ১২%-এর নিচে নামানো ও উপবৃত্তি ডিজিটালাইজেশন",
+        "en": "Reduce Secondary Dropout Below 12% via Targeted Stipends"
+      },
+      "sectorId": "education",
+      "ministry": {
+        "bn": "শিক্ষা মন্ত্রণালয়",
+        "en": "Ministry of Education"
+      },
+      "budgetAllocatedCr": 1850,
+      "budgetUtilizedCr": 1410,
+      "progress": 74,
+      "status": "on_track",
+      "evidenceStatus": "verified",
+      "sourceRef": "BANBEIS-STIPEND-2026",
+      "lastUpdated": "2026-12-18",
+      "outcomeNote": {
+        "bn": "শহরে অগ্রগতি ভালো; হাওর ও চরাঞ্চলে অতিরিক্ত সহায়তা প্রয়োজন",
+        "en": "Urban targets met; Haor and Char belts require targeted top-up"
+      },
+      "publicVisible": true
+    },
+    {
+      "id": "COM-06",
+      "title": {
+        "bn": "মন্ত্রণালয়ের ফাইল নিষ্পত্তি ৫ কর্মদিবসের মধ্যে সীমাবদ্ধ করা",
+        "en": "Cap Inter-Ministry File Turnaround Within 5 Working Days"
+      },
+      "sectorId": "admin",
+      "ministry": {
+        "bn": "মন্ত্রিপরিষদ বিভাগ",
+        "en": "Cabinet Division"
+      },
+      "budgetAllocatedCr": 420,
+      "budgetUtilizedCr": 295,
+      "progress": 64,
+      "status": "needs_coordination",
+      "evidenceStatus": "pending_audit",
+      "sourceRef": "CAB-ENOTHI-2026",
+      "lastUpdated": "2026-12-22",
+      "outcomeNote": {
+        "bn": "গড় সময় ১৪ দিন থেকে ১১.৪ দিনে নেমেছে; অডিট যাচাই চলমান",
+        "en": "Average turnaround dropped from 14 to 11.4 days; audit pending"
+      },
+      "publicVisible": false
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-2026-104",
+      "issueId": "food-price-pressure",
+      "title": {
+        "bn": "ঢাকা ও চট্টগ্রামে ১৮০টি অতিরিক্ত মোবাইল OMS ট্রাক ও শুল্ক ছাড় প্যাকেজ",
+        "en": "180 Additional Mobile OMS Trucks & Port Duty Relief in Dhaka-Ctg"
+      },
+      "selectedOption": {
+        "bn": "বিকল্প-২: লক্ষ্যভিত্তিক ভর্তুকি + বন্দর খালাস অগ্রাধিকার",
+        "en": "Option 2: Targeted OMS Expansion + Priority Port Clearance"
+      },
+      "approvedBy": "PMO Economic Coordination Cell",
+      "approvedAt": "2026-12-10",
+      "leadMinistry": {
+        "bn": "খাদ্য মন্ত্রণালয়",
+        "en": "Ministry of Food"
+      },
+      "supportingMinistries": [
+        {
+          "bn": "বাণিজ্য মন্ত্রণালয়",
+          "en": "Ministry of Commerce"
+        },
+        {
+          "bn": "নৌপরিবহন মন্ত্রণালয়",
+          "en": "Ministry of Shipping"
+        }
+      ],
+      "budgetCr": 640,
+      "deadline": "2027-01-31",
+      "progress": 65,
+      "status": "active",
+      "expectedOutcome": {
+        "bn": "৩০ দিনের মধ্যে খুচরা চাল-ডাল-তেলের দাম ৬–৮% স্থিতিশীল হওয়া",
+        "en": "Stabilize retail rice, lentil & oil prices by 6–8% within 30 days"
+      },
+      "actualOutcome": {
+        "bn": "১১০টি ট্রাক চালু; ঢাকায় খুচরা চাপে ২.১% হ্রাস পরিলক্ষিত",
+        "en": "110 trucks deployed; 2.1% retail relief observed in Dhaka"
+      },
+      "publicVisible": true,
+      "milestones": [
+        {
+          "id": "M-104-1",
+          "title": {
+            "bn": "অর্থ মন্ত্রণালয় থেকে ৬৪০ কোটি টাকা ছাড়",
+            "en": "BDT 640 Cr Emergency Allocation Released"
+          },
+          "dueDate": "2026-12-14",
+          "completed": true
+        },
+        {
+          "id": "M-104-2",
+          "title": {
+            "bn": "১১০টি মোবাইল OMS পয়েন্ট সক্রিয়করণ",
+            "en": "Activate First 110 Mobile OMS Hubs"
+          },
+          "dueDate": "2026-12-20",
+          "completed": true
+        },
+        {
+          "id": "M-104-3",
+          "title": {
+            "bn": "বাকি ৭০টি ট্রাক ও চট্টগ্রাম পোর্ট গ্রিন-লেন চালু",
+            "en": "Remaining 70 Trucks & Chattogram Port Green-Lane"
+          },
+          "dueDate": "2026-12-30",
+          "completed": false,
+          "delayed": true
+        }
+      ]
+    },
+    {
+      "id": "DEC-2026-098",
+      "issueId": "rural-health-medicine",
+      "title": {
+        "bn": "১২৫টি উপজেলা হাসপাতালে কেন্দ্রীয় ডিজিটাল ওষুধ রিস্টক ড্রাইভ",
+        "en": "Central Digital Medicine Restock Across 125 Upazila Hospitals"
+      },
+      "selectedOption": {
+        "bn": "বিকল্প-১: EDCL ফাস্ট-ট্র্যাক সরবরাহ ও অটোমেটেড অ্যালার্ট",
+        "en": "Option 1: EDCL Fast-Track Dispatch + Automated Stock Alerts"
+      },
+      "approvedBy": "Inter-Ministerial Health Taskforce",
+      "approvedAt": "2026-12-02",
+      "leadMinistry": {
+        "bn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়",
+        "en": "Ministry of Health"
+      },
+      "supportingMinistries": [
+        {
+          "bn": "অর্থ বিভাগ",
+          "en": "Finance Division"
+        },
+        {
+          "bn": "স্থানীয় সরকার বিভাগ",
+          "en": "Local Government Division"
+        }
+      ],
+      "budgetCr": 410,
+      "deadline": "2027-01-15",
+      "progress": 33,
+      "status": "delayed",
+      "delayReason": {
+        "bn": "জেলা মেডিকেল স্টোরের ইনভেন্টরি এপিআই সংযোগ ও পরিবহন টেন্ডারে ৮ দিন বিলম্ব",
+        "en": "8-day delay in district store inventory API sync & logistics tender"
+      },
+      "expectedOutcome": {
+        "bn": "উপজেলা পর্যায়ে অপরিহার্য ওষুধ প্রাপ্যতা ৭৪% থেকে ৯০% এ উন্নীতকরণ",
+        "en": "Lift upazila essential medicine availability from 74% to 90%"
+      },
+      "actualOutcome": {
+        "bn": "৪১টি উপজেলায় সরবরাহ সম্পন্ন; বাকিগুলোতে ব্যয় চলমান কিন্তু ডেলিভারি ধীর",
+        "en": "41 upazilas restocked; budget spent but delivery lagging in 84"
+      },
+      "publicVisible": true,
+      "milestones": [
+        {
+          "id": "M-098-1",
+          "title": {
+            "bn": "ঘাটতিপূর্ণ ১২৫টি উপজেলার তালিকা চূড়ান্ত",
+            "en": "Finalize 125 Deficit Upazila Priority List"
+          },
+          "dueDate": "2026-12-06",
+          "completed": true
+        },
+        {
+          "id": "M-098-2",
+          "title": {
+            "bn": "EDCL ব্যাচ-২ সরবরাহ (৮৪ উপজেলা)",
+            "en": "EDCL Batch-2 Dispatch (84 Upazilas)"
+          },
+          "dueDate": "2026-12-20",
+          "completed": false,
+          "delayed": true
+        },
+        {
+          "id": "M-098-3",
+          "title": {
+            "bn": "স্বাধীন সিভিল সার্জন ও নাগরিক এসএমএস যাচাই",
+            "en": "Independent Audit & Citizen SMS Verification"
+          },
+          "dueDate": "2027-01-15",
+          "completed": false
+        }
+      ]
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD-901",
+      "timestamp": "2026-12-23 20:40",
+      "actor": "PMO-Data-Ingestion-Bot",
+      "zone": "SYSTEM",
+      "action": {
+        "bn": "DAM ও iBAS++ থেকে দৈনিক সূচক সিঙ্ক সম্পন্ন (কনফিডেন্স: ৮৯%)",
+        "en": "Synced daily indicators from DAM & iBAS++ (Confidence: 89%)"
+      },
+      "targetId": "food_agri"
+    },
+    {
+      "id": "AUD-902",
+      "timestamp": "2026-12-23 19:15",
+      "actor": "Audit-Cell-Analyst-04",
+      "zone": "AUDIT",
+      "action": {
+        "bn": "উপজেলা ওষুধ সরবরাহ প্রকল্প DEC-2026-098-এ ৮ দিনের বিলম্ব পতাকাঙ্কিত",
+        "en": "Flagged 8-day supply variance on DEC-2026-098 Upazila Restock"
+      },
+      "targetId": "DEC-2026-098"
+    }
+  ]
+}
